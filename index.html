@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Jihed Ben Messaoud</title>
+<meta name="description" content="Engineering student in Tunisia. I build tools for language models, and worlds you open with your hands.">
+<link rel="canonical" href="https://jihed-bnm.github.io/">
+<meta name="theme-color" content="#2f86e4">
+<meta property="og:type" content="website"><meta property="og:url" content="https://jihed-bnm.github.io/"><meta property="og:title" content="Jihed Ben Messaoud"><meta property="og:description" content="Engineering student in Tunisia. I build tools for language models, and worlds you open with your hands.">
+<meta property="og:image" content="https://jihed-bnm.github.io/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The name Jihed standing in a blue sky, reflected in still water">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Anybody;src:url(a/anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+@font-face{font-family:Onest;src:url(a/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#0c2a6b;--void:#120a35;--paper:#fff;--gold:#ffc65c;--red:#f4412c}
+*{box-sizing:border-box;min-width:0}
+html{background:#7fb4ec}
+body{margin:0;font:500 17px/1.5 Onest,system-ui,sans-serif;color:#fff;overflow-x:clip}
+h1,h2,p{margin:0}
+h2{font:800 clamp(46px,10.5vw,148px)/.88 Anybody,Impact,sans-serif;font-stretch:var(--w,100%);letter-spacing:-.02em}
+a{color:inherit}
+#track{pointer-events:none}
+.scene{position:fixed;inset:0;height:100vh;height:100lvh;overflow:hidden}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.in{position:absolute;inset:0;padding:88px max(5vw,20px) calc(100lvh - 100svh + 36px)}
+.link{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;background:#fff;color:#12102c;font-weight:650;text-decoration:none}
+.link:hover{background:var(--gold)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+nav{position:fixed;z-index:20;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,20px);transition:color .3s;font-weight:650}
+nav a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline;text-underline-offset:5px}
+nav>div{display:flex;gap:clamp(14px,3vw,34px)}
+nav details{position:relative}nav summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:44px}nav summary::-webkit-details-marker{display:none}
+nav ul{position:absolute;right:0;top:48px;margin:0;padding:10px;list-style:none;background:#fff;color:#12102c;width:240px;border-radius:4px}nav li a{padding:0 12px;width:100%}nav li a:hover{background:var(--gold);text-decoration:none}
+@media(max-width:480px){nav{font-size:15px}nav .full{display:none}}
+#gl{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;display:none}.gl:not(.stills) #gl{display:block}
+.gl:not(.stills) .scene{background:none!important;will-change:opacity,transform}
+#load{position:fixed;z-index:21;left:0;bottom:0;height:4px;width:100%;background:#fff;transform-origin:0 0;transform:scaleX(0);transition:transform .4s,opacity .6s;pointer-events:none}
+#meter{position:fixed;z-index:30;left:10px;top:64px;background:#000c;color:#fff;font:600 14px/1.45 ui-monospace,monospace;padding:8px 12px;white-space:pre;pointer-events:none}
+#frame{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:square}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.still #track,.still #load{display:none}.still #frame{display:none}.still nav{position:absolute}.still .scene{position:relative;min-height:760px;clip-path:none!important;visibility:visible!important}
+</style></head><body>
+<nav><a href="#sky" data-go="sky">Jihed <span class="full">&nbsp;Ben Messaoud</span></a><div><details id="menu"><summary>Projects</summary><ul><li><a href="#seals" data-go="seals">Hand Seals</a></li><li><a href="#veil" data-go="veil">Veil</a></li><li><a href="#axis" data-go="axis">AXIS</a></li><li><a href="#churn" data-go="churn">Bank churn</a></li><li><a href="#land" data-go="land">Satellite and crops</a></li><li><a href="#depth" data-go="depth">Depth hackathon</a></li><li><a href="#mood" data-go="mood">Sentiment</a></li></ul></details><a href="#path" data-go="path">Path</a><a href="#hello" data-go="hello">Contact</a></div></nav>
+<canvas id="gl"></canvas><i id="load"></i><svg id="frame" aria-hidden="true"><path/></svg>
+
+<style>
+#sky{background:linear-gradient(#2f86e4,#a9dbfb 48%,#f2f6fb 62%,#a9c6f4 72%,#4b86dc)}
+#sky h1{position:absolute;left:0;right:0;bottom:38%;text-align:center;font:850 min(24vw,46vh)/.74 Anybody,Impact,sans-serif;font-stretch:120%;color:var(--ink)}
+.gl #sky h1{opacity:0}
+#sky::before{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(#0b3a8c00,#0b2f7ab0);z-index:1}#lead,#hello{z-index:2}
+#lead{position:absolute;left:max(5vw,20px);right:20px;bottom:calc(100lvh - 100svh + 40px);max-width:32ch;font-size:clamp(20px,2.3vw,30px);line-height:1.25;font-weight:600;text-shadow:0 1px 18px #0b3a8c}
+#hello{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:calc(100lvh - 100svh + 40px);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between;visibility:hidden}
+#cred{order:3;width:100%;font-size:14px;font-weight:500}#speed{font:600 14px/1 Onest,sans-serif;min-height:40px;padding:0 14px;margin-top:10px;border:1px solid #fff;border-radius:4px;background:none;color:#fff;cursor:pointer}#cred summary{cursor:pointer;min-height:30px;width:max-content}#hello #cred p{font-size:14px;font-weight:500;line-height:1.45;max-width:80ch}#mailto{user-select:all;overflow-wrap:anywhere}button.link{border:0;font:650 17px/1 Onest,sans-serif;cursor:pointer}.row{display:flex;flex-wrap:wrap;gap:12px}
+#hello p{font-size:clamp(20px,2.3vw,30px);line-height:1.25;font-weight:600;max-width:30ch;text-shadow:0 1px 18px #3a2a6c}
+</style>
+<section class="scene" id="sky"><h1>Jihed</h1>
+<p id="lead">Engineering student in Tunisia. I build tools for language models, and worlds you open with your hands.</p>
+<div id="hello"><p>Working on something interesting? Write to me.<br><span id="mailto">jihedbenmessaoud@gmail.com</span></p><details id="cred"><summary>Credits</summary><p>Satellite pictures: <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, 2017 and 2024), CC BY 4.0 for 2016 and CC BY-NC-SA 4.0 for 2024. Globe and Landsat 8 model: NASA. People: Microsoft Rocketbox, MIT. Photo with depth: Middlebury Stereo 2014. 3D: three.js.</p></details><div class="row"><button class="link" id="copy" type="button">Copy email</button><a class="link" href="https://github.com/jihed-bnm">GitHub</a></div></div></section>
+
+<style>
+#seals{background:var(--void)}
+#seals h2{position:absolute;left:max(5vw,20px);top:92px}
+#seals .txt{position:absolute;right:max(5vw,20px);bottom:calc(100lvh - 100svh + 40px);width:min(400px,calc(100vw - 40px))}
+#seals .txt p{margin-bottom:18px;font-size:18px}
+#seals .row{display:flex;flex-wrap:wrap;gap:12px}
+#seals .link+.link{background:#ffffff24;color:#fff}#seals .link+.link:hover{background:#ffffff40}
+</style>
+<section class="scene" id="seals"><h2>Hand<br>Seals</h2>
+<div class="txt"><p>Your webcam reads your hands. Pull a blue sphere out of one, a red one out of the other, smash them together, then open your palm to fire.</p><div class="row"><a class="link" href="https://jihed-bnm.github.io/hand-seals/">Try it</a><a class="link" href="https://github.com/jihed-bnm/hand-seals">See the code</a></div></div></section>
+
+<style>
+#veil{background:var(--paper);color:#0c0f24}#veil .in{z-index:1}
+#veil .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:4vw;align-items:center}
+#veil .side p{max-width:34ch;margin:22px 0;font-size:18px}
+#veil .link{background:#101010;color:#fff}#veil .link:hover{background:#2947e8}
+#state{font-weight:700;font-size:19px;margin-bottom:.8em;color:#2947e8;min-height:1.5em}
+#mail{font-size:clamp(20px,2.75vw,40px);line-height:1.42;font-weight:550;letter-spacing:-.015em}
+#mail b{position:relative;display:inline-block;font-weight:inherit;white-space:nowrap;line-height:1.2;vertical-align:baseline}
+#mail b i{font-style:normal;display:inline-block}
+#mail b::after{content:attr(data-k);position:absolute;inset:0;padding-left:.25em;background:#2947e8;color:#fff;font-size:.8em;display:flex;align-items:center;clip-path:inset(0 calc(100% - var(--h,0)*100%) 0 calc(var(--u,0)*100%))}
+@media(max-width:760px){#veil .in{grid-template-columns:minmax(0,1fr);align-content:center;gap:34px}#veil .side p{margin:14px 0;font-size:16px}}
+</style>
+<section class="scene" id="veil"><div class="in"><div class="side"><h2>Veil</h2><p>Hides personal data before a prompt reaches the model, then puts it back in the answer. Tested on 5,000 texts it had never seen: F1 of 0.92, with about 6% of values still missed.</p><a class="link" href="https://github.com/jihed-bnm/Veil">See the code</a></div>
+<div><p id="state">What you write</p><p id="mail">Hi, I’m <b data-k="PERSON_1"><i>Sarah Martin</i></b>. Please refund my order to <b data-k="IBAN_1"><i>FR76 3000 6000 0112</i></b> and confirm at <b data-k="EMAIL_1"><i>sarah.martin@mail.com</i></b> or on <b data-k="PHONE_1"><i>06 55 01 02 03</i></b>.</p></div></div></section>
+
+<style>
+#axis{background:#ff6a2b;color:#2a0c02}
+#ask{position:absolute;left:max(5vw,20px);top:43%;width:min(40vw,560px)}
+#ask div{position:absolute;left:0;right:0;top:0;opacity:0}
+#ask q{quotes:none;display:block;font:800 clamp(30px,4.1vw,60px)/1 Anybody,sans-serif;letter-spacing:-.015em}
+#ask p{margin-top:14px;font-size:clamp(17px,1.6vw,21px);font-weight:650}
+#axis .txt{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:calc(100lvh - 100svh + 36px);display:flex;flex-wrap:wrap;gap:14px 48px;align-items:end;justify-content:space-between;font-size:18px}
+#axis .txt>p{max-width:44ch}#axis dl{display:flex;gap:28px;margin:0}#axis dt{font-size:15px;font-weight:600}#axis dd{margin:0;font:800 38px/1 Anybody,sans-serif;color:#fff}
+@media(max-width:700px){#ask{top:174px;width:auto;right:20px}#axis .txt{font-size:16px}#axis dd{font-size:28px}}
+</style>
+<section class="scene" id="axis"><h2 class="big">AXIS</h2>
+<div id="ask"><div><q>Which clients haven’t paid?</q><p>goes to the finance and invoicing agent</p></div><div><q>Which deals will we win?</q><p>goes to the sales agent</p></div><div><q>How did this quarter go?</q><p>goes to the data analyst agent</p></div></div>
+<div class="txt"><p>Sales, finance and analytics papers all line up in one place. Ask in plain words and the right agent pulls the answer, on a model that runs locally. My final-year project at EITA Innov, nominated for best project.</p><dl><div><dd>17/20</dd><dt>final grade</dt></div><div><dd>0.96</dd><dt>AUC, won deals</dt></div><div><dd>0.80</dd><dt>AUC, churn</dt></div></dl></div></section>
+
+<style>
+.big{position:absolute;left:max(5vw,20px);top:92px}
+.say{position:absolute;right:max(5vw,20px);bottom:calc(100lvh - 100svh + 40px);width:min(410px,calc(100vw - 40px));font-size:18px}
+.say b{display:block;font:800 clamp(40px,5vw,64px)/1 Anybody,sans-serif;margin-bottom:8px}
+#churn{background:#0b5a43}#churn .big{font-size:clamp(46px,8.6vw,122px)}#churn .say b{color:#ffd27a}
+#churn::after{content:"";position:absolute;inset:auto 0 0;height:46%;background:linear-gradient(#073d2d00,#073d2dd9);pointer-events:none}#churn .say{z-index:1}#churn h2{z-index:1}
+@media(max-width:600px){.say{font-size:16px}}
+</style>
+<section class="scene" id="churn"><h2 class="big">Who leaves<br>next?</h2>
+<div class="say"><b>+12%</b><p>accuracy on the model I built at ATB Bank to spot customers about to leave, with 20% less time spent preparing data.</p></div></section>
+
+<style>
+#land{background:#02040a}#land .yr{position:absolute;top:50%;left:0;font:800 clamp(24px,3vw,44px)/1 Anybody,sans-serif;text-shadow:0 1px 14px #000a;opacity:0;white-space:nowrap}
+#land .say{display:grid;background:#fff;color:#14210c;padding:22px;border-radius:4px}#land .say>div{grid-area:1/1;transition:opacity .25s}#land2{opacity:0}#land .say strong{font:800 26px/1.05 Anybody,sans-serif;display:block;margin-bottom:8px}
+#land .big{text-shadow:0 2px 26px #000b}#land small{display:block;margin-top:10px;font-size:13px;line-height:1.35;color:#4c5a45}
+</style>
+<section class="scene" id="land"><span class="yr" id="y0">2016</span><span class="yr" id="y1">2024</span><h2 class="big">Seen from<br>above</h2>
+<div class="say"><div id="land1"><strong>Satellite change detection</strong><p>A U-Net compares two images of the same place and marks what changed. Here, a city that grew out of the desert east of Cairo.</p><small>Pictures: Sentinel-2, 2016 and 2024. The pink marks come from a simple comparison made for this page.</small></div><div id="land2"><strong>Crop monitoring</strong><p>A full platform for farmland, in Django: dashboards, accounts, recommendations and an AI agent to ask.</p><small>Fields north of Tunis, coloured by how green they look from space.</small></div></div></section>
+
+<style>#depth{background:#000}#depth .big{font-size:clamp(34px,7.4vw,106px)}#depth .say{background:#000;padding:16px 0 0 22px}@media(max-width:600px){#depth .say{padding:14px 0 0}}#depth .say b{color:#ffe45c}#depth small{display:block;margin-top:8px;font-size:13px;opacity:.8}</style>
+<section class="scene" id="depth"><h2 class="big">Flat to<br>deep</h2>
+<div class="say"><b>8th of 31</b><p>teams at Sup’Com’s AI GOAT hackathon. The task: guess how far everything is from a single photo. I took it on alone, against teams of four, with 24 hours and a model of about 15 MB.</p><small>The motorbike is a public example photo.</small></div></section>
+
+<style>
+#mood{background:#3d5a80;color:#fff}
+#lines{position:absolute;left:max(5vw,20px);top:40%;width:min(44vw,640px)}#lines div{position:absolute;left:0;right:0;opacity:0}
+#lines p{font:800 clamp(32px,5vw,76px)/1 Anybody,sans-serif;letter-spacing:-.015em}#lines b{display:inline-block;margin-top:20px;font-size:clamp(18px,1.7vw,23px);font-weight:700;padding:8px 16px;border-radius:4px;background:#fff;color:#14131f}
+#mood .big{font-size:clamp(34px,5vw,72px)}#mood .say{left:max(5vw,20px);right:auto}
+@media(max-width:700px){#lines{top:150px;width:auto;right:20px}#mood::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(#0000,#0007);pointer-events:none}#mood .say{z-index:1;color:#fff}}
+</style>
+<section class="scene" id="mood"><h2 class="big">Sentiment</h2>
+<div id="lines"><div><p>“It broke after two days.”</p><b>Negative</b></div><div><p>“Nobody answers my emails.”</p><b>Negative</b></div><div><p>“I bought one for my mum too!”</p><b>Positive</b></div></div>
+<div class="say"><p>Reads a review and tells if the person is happy or not. Right 90.75% of the time, with NLTK and scikit-learn. (The reviews here are examples.)</p></div></section>
+
+<style>
+#path{background:linear-gradient(#4a5fd0,#f0a9b8 60%,#6a6fc4);color:#fff}
+#path canvas{pointer-events:none}#path .big{font-size:clamp(34px,4.4vw,64px)}#land .big{transform-origin:0 0}#depth .big{text-shadow:0 2px 24px #000b}
+#strip{margin:0;padding:0;list-style:none}
+#strip li{position:absolute;left:0;top:0;width:min(430px,82vw);text-align:center;text-shadow:0 1px 3px #2a206a90,0 0 26px #2a206ae0;will-change:transform}
+#strip time{font-weight:650;font-size:18px}#strip h3{margin:4px 0 8px;font:800 clamp(32px,3.7vw,54px)/.96 Anybody,sans-serif;letter-spacing:-.015em}#strip p{font-size:17px;line-height:1.42;max-width:34ch;margin:0 auto}
+.still #strip{position:relative;display:flex;flex-wrap:wrap;gap:34px 26px;padding:250px 5vw 60px}.still #strip li{position:relative;transform:none!important;opacity:1!important;text-align:left;width:min(300px,80vw)}.still #strip p{margin:0}.still #path,.still #me{height:auto}.still #me .rows{position:relative;padding:70px 0}
+</style>
+<section class="scene" id="path"><h2 class="big">The way here</h2>
+<ol id="strip">
+<li><time>July 2024</time><h3>Next Generation IT</h3><p>Front-end internship. Built an IMDb-style film site in Angular on a REST API.</p></li>
+<li><time>June 2025</time><h3>ATB Bank</h3><p>Data science internship. The model that spots customers about to leave.</p></li>
+<li><time>Late summer 2025</time><h3>Beehive</h3><p>A month of DevOps: learning the concepts with the team, and small hands-on tasks.</p></li>
+<li class="school"><time>Certificates</time><h3>Studying on the side</h3><p>Machine Learning Specialization, DeepLearning.AI. AI Agents, 365 Data Science.</p></li>
+<li><time>February to May 2026</time><h3>EITA Innov</h3><p>Final-year internship. Designed and built AXIS from the data up to the agents.</p></li>
+<li class="school"><time>2026</time><h3>ISG Tunis</h3><p>Bachelor’s in Business Computing, business intelligence track.</p></li>
+<li class="school"><time>Now</time><h3>ESPRIT</h3><p>Engineering degree in information technology.</p></li>
+</ol></section>
+
+<style>
+#me{background:var(--red)}
+#me .rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.5vh}
+#me .rows p{white-space:nowrap;font:850 min(15vh,23vw)/.96 Anybody,Impact,sans-serif;letter-spacing:-.02em;will-change:transform;width:max-content}
+#me .rows p:nth-child(even){color:#4a0710}
+#me h2{position:absolute;width:1px;height:1px;overflow:hidden}
+</style>
+<section class="scene" id="me"><h2>Outside of code</h2><div class="rows"><p>Anime openings, never skipped</p><p>Push day, pull day, leg day</p><p>Basketball with the ISG team</p><p>One more K-drama episode</p><p>Japanese novels, the sad ones</p></div></section>
+<div id="track"></div>
+
+<script id="vs" type="x-shader">#version 300 es
+precision highp float; precision highp sampler2D;
+// H: horizon height and sun x in pixels, z = cloud scale, w = 1 on tall screens
+uniform vec2 R; uniform vec4 H; uniform float t; uniform sampler2D wav;
+const float SUN=.085;
+float sq(float x){return x*x;}
+vec3 paleAt(float x){ return mix(vec3(.80,.905,.985),vec3(1.,.985,.965),exp(-x*x*3.)); }
+uniform sampler2D nearT, midT; flat out float seen;
+float cover(sampler2D s,float w,float asp,float base,float speed,float ph){vec2 uv=vec2(ph-t*speed,.90-(SUN-base)/(w*asp)); return uv.y>.998?0.:smoothstep(.2,.9,textureLod(s,uv,4.).g);}
+void main(){ // clouds crossing the sun dim it: worked out once per frame
+  seen=1.-.50*cover(midT,1.75*H.z,.3125,.105,.0052,.80)-.25*cover(nearT,2.45*H.z,.5,.215*mix(1.,H.z,.55),.0076,H.w>.5?.93:.16);
+  gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1); }
+</script>
+<script id="skyfs" type="x-shader">#version 300 es
+precision highp float; precision highp sampler2D;
+// H: horizon height and sun x in pixels, z = cloud scale, w = 1 on tall screens
+uniform vec2 R; uniform vec4 H; uniform float t; uniform sampler2D wav;
+const float SUN=.085;
+float sq(float x){return x*x;}
+vec3 paleAt(float x){ return mix(vec3(.80,.905,.985),vec3(1.,.985,.965),exp(-x*x*3.)); }
+uniform sampler2D nearT, midT, farT, high;
+flat in float seen; out vec4 o;
+vec2 p; vec3 pale; float dist, drift; vec4 acc;             // acc: colour so far, and how much sky is already covered
+void bank(sampler2D s,float w,float asp,float base,float speed,float ph,float boil,float haze){
+  float h=w*asp, vy=.90-(p.y-base)/h; if(vy<-.03||vy>1.03||acc.a>.99) return;
+  vec2 uv=vec2(p.x/w+ph-t*speed,vy), n=texture(wav,uv*vec2(w,h)*.7+vec2(t*.003,t*.014)).rg-.5;
+  uv+=n*boil*1.15*vec2(1./w,1./h); if(uv.y<.004||uv.y>.998) return;
+  vec3 b=textureLod(s,uv,max(0.,log2(2048./(w*H.x))-.35)).bgr;   // sky light, cover, sunlight
+  float a=smoothstep(.02,.97,b.g*smoothstep(-.03,.10,.93-uv.y+n.x*.06)); if(a<.002) return;
+  float light=clamp(b.b*(1.02+drift),0.,1.);
+  vec3 k=mix(vec3(.42,.54,.89),vec3(.75,.83,.99),smoothstep(.12,.80,b.r));
+  k=mix(k,vec3(.80,.745,.955),.30*smoothstep(.05,.3,light)*smoothstep(.6,.25,light));
+  k=mix(k,vec3(1.,.998,.992),pow(clamp((light-.13)/.76,0.,1.),.9));
+  k+=(1.-k)*(1.-smoothstep(.2,.95,b.g))*exp(-dist*2.2)*.45;
+  k+=(1.-k)*exp(-dist*5.)*.34;
+  k=mix(k,pale,clamp(haze+.38*exp(-p.y*17.),0.,1.));
+  a*=1.-acc.a; acc+=vec4(k*a,a);
+}
+void main(){
+  p=vec2(gl_FragCoord.x-H.y,gl_FragCoord.y)/H.x; float y=p.y, d=length((p-vec2(0,SUN))*vec2(.8,1.));
+  pale=paleAt(p.x); dist=length(p-vec2(0,SUN)); drift=.22*(texture(wav,p*.16+vec2(t*.011,.3)).b-.5); acc=vec4(0);
+  vec2 P=vec2(p.x+.25,.95)/(y+.40); P=mat2(.50,.866,-.866,.50)*P; vec2 fw=fwidth(P); float ld=log2(max(fw.x,fw.y)*1024.*.3)-.4;
+  // nearest first: whatever a cloud hides is never computed
+  bank(nearT,2.45*H.z,.5,.215*mix(1.,H.z,.55),.0076,H.w>.5?.93:.16,.016,.03);
+  bank(midT,1.75*H.z,.3125,.105,.0052,.80,.009,.17);
+  bank(farT,1.25,.15625,.052,.0042,.31,.005,.24);
+  bank(farT,.62,.15625,.026,.0036,.57,.002,.36);
+  bank(farT,.30,.15625,.012,.0034,.13,.001,.42);
+  vec3 c=vec3(0);
+  if(acc.a<.99){
+    c=mix(vec3(.62,.865,.985),vec3(.33,.68,.94),smoothstep(.08,.42,y)); c=mix(c,vec3(.13,.46,.85),smoothstep(.34,.76,y)); c=mix(c,vec3(.06,.30,.73),smoothstep(.7,1.15,y));
+    if(y>.10){ vec2 dr=vec2(t*.0062,t*.0034);
+      float env=textureLod(high,P*vec2(.10,.17)+dr*.9+.37,ld-1.).b, fib=textureLod(high,P*vec2(.21,.30)+dr*1.6,ld).r, fib2=textureLod(high,P*vec2(.43,.71)+dr*2.6+.2,ld+1.1).r;
+      float ci=smoothstep(.46,1.05,fib*.70+fib2*.34+min(env-.5,.12)*1.05-.02)*smoothstep(.10,.40,y);
+      c=mix(c,mix(vec3(.86,.93,1.),vec3(1.),ci),ci*.80); }
+    c=mix(c,pale,exp(-y*6.4)*.93);
+    c+=(1.-c)*(exp(-d*d*900.)+.60*exp(-d*9.)+.28*exp(-d*3.));
+  }
+  c=acc.rgb+c*(1.-acc.a);
+  c+=(1.-c)*(.42*exp(-d*8.)+.10*exp(-d*2.8))*seen;
+  o=vec4(mix(c,pale,exp(-y*y*2600.)*.75+.25*exp(-y*45.)),1);
+}
+</script>
+<script id="waterfs" type="x-shader">#version 300 es
+precision highp float; precision highp sampler2D;
+// H: horizon height and sun x in pixels, z = cloud scale, w = 1 on tall screens
+uniform vec2 R; uniform vec4 H; uniform float t; uniform sampler2D wav;
+const float SUN=.085;
+float sq(float x){return x*x;}
+vec3 paleAt(float x){ return mix(vec3(.80,.905,.985),vec3(1.,.985,.965),exp(-x*x*3.)); }
+uniform float dpr; uniform sampler2D sky, mirror; uniform vec4 rip[8]; uniform int nr; uniform float dusk;
+flat in float seen; out vec4 o;
+float h1(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+// thin flat dashes of sunlight. Each one flickers; near the sun's column they are lit most of the time
+float dashes(float x,float dy,float k,float seed,float wide){
+  float l=log(dy)*k-t*.55, row=floor(l), fy=fract(l)-.5, h=dy/k, W=h*7.5, sh=h1(vec2(row,seed))*W*9.;
+  float u=(x+sh)/W, col=floor(u), fx=fract(u)-.5; vec2 id=vec2(col+seed*7.,row);
+  float a=h1(id+1.7), b=h1(id+5.1), c=h1(id+9.3), xc=(col+.5)*W-sh;
+  float near=exp(-sq(xc/wide)), p=.94*near+.20*exp(-sq(xc/(wide*2.6)))+.006;
+  float on=smoothstep(1.-p,1.-p+.22,.5+.5*sin(t*(1.3+2.6*b)+a*6.283));
+  float len=.16+.32*c*c, e=1.-sq((fx-(a-.5)*.3)/len); if(e<=0.) return 0.;
+  float th=(.05+.15*c)*e, aa=max(.07,.9/h);
+  return on*smoothstep(aa,-aa*.3,abs(fy-(b-.5)*.3+.05*sin(fx*14.+t*1.6+a*6.))-th)*smoothstep(.9,2.6,h/dpr);
+}
+void main(){
+  float up=gl_FragCoord.y-(R.y-H.x); vec2 q=vec2(gl_FragCoord.x-H.y,up); vec3 c;
+  if(up>=0.) { ivec2 k=ivec2(gl_FragCoord.x,up), m=ivec2(R.x,H.x)-1; c=texelFetch(sky,k,0).rgb;  // crisp: undo the softness of the painted layers
+    vec3 b=texelFetch(sky,min(k+ivec2(1,0),m),0).rgb+texelFetch(sky,max(k-ivec2(1,0),ivec2(0)),0).rgb+texelFetch(sky,min(k+ivec2(0,1),m),0).rgb+texelFetch(sky,max(k-ivec2(0,1),ivec2(0)),0).rgb;
+    c=clamp(c+(c-b*.25)*.85,0.,1.); }
+  else{
+    float dy=-q.y+.5, z=dy/(R.y-H.x); vec2 P=vec2(q.x,R.y*.9)/dy;
+    vec2 g=(texture(wav,P*.21+vec2(t*.012,-t*.026)).rg-.5)*.9+(texture(wav,P*.53+vec2(-t*.024,-t*.019)).rg-.5)*.55+(texture(wav,P*1.37+vec2(t*.036,t*.031)).rg-.5)*.30;
+    vec2 rg=vec2(0); float crest=0.;
+    for(int i=0;i<nr;i++){ vec4 k=rip[i]; float age=t-k.z; 
+      vec2 d=P-k.xy; float D=length(d)+1e-4, x=D-age*.34, env=exp(-x*x*(26./(1.+age)))*exp(-age*.62)*k.w*smoothstep(0.,.05,D);
+      rg+=d/D*sin(x*46.)*env; crest+=max(0.,cos(x*46.+.9))*env; }
+    float gust=smoothstep(.35,.75,texture(wav,P*.07+vec2(-t*.009,t*.006)).b);
+    vec2 n=g*(.055+.10*gust)*(.45+.55*smoothstep(0.,.16,z))+rg*.30*min(1.,z*5.);
+    vec2 off=n*vec2(.075,.15)*R.y*(.25+.75*smoothstep(0.,.5,z));
+    vec3 s=texture(mirror,vec2(gl_FragCoord.x+off.x,abs(dy*1.02+off.y))/vec2(R.x,H.x)).rgb;   // the sky is already drawn, so just reflect it
+    c=mix(s*mix(vec3(1.),vec3(.895,.93,.985),smoothstep(0.,.30,z)),mix(vec3(.66,.74,.95),vec3(.22,.45,.82),z),(.09+.19*z)*smoothstep(0.,.25,z));
+    c+=vec3(.72,.62,.95)*.05*smoothstep(.5,.1,abs(z-.3));
+    c+=(max(0.,n.y*.6+n.x*.3)*1.6+min(0.,n.y)*.4)*vec3(.6,.8,1.);
+    // sunlight breaking on the ripples: short flat dashes that share the sun's column and the waves' movement
+    float col=q.x+n.x*R.y*.10, wide=min(R.y*.135,R.x*.17)*(.22+z), path=exp(-sq(col/wide)), halo=exp(-sq(col/(wide*2.8)));
+    float g1=0.; if(halo>.015){ float X=q.x+(n.x*.8+g.x*.06)*R.y*.12;
+      g1=max(dashes(X,dy,36.,1.,wide),max(dashes(X,dy,60.,4.,wide),dashes(X,dy,25.,8.,wide*.8)*.85)); }
+    float swell=.65+.7*texture(wav,vec2(P.x*.5,log(dy)*.8-t*.05)).b;
+    c+=(1.-c)*(path*(.26+.60*exp(-z*5.))+halo*.16)*swell*seen;     // soft glow the dashes sit in
+    c=mix(c,vec3(1.,.997,.98),g1*(.50+.50*path)*(.35+.65*seen)*(1.-.22*z));
+    c+=vec3(.9,.97,1.)*crest*.20*min(1.,z*6.);
+    c=mix(paleAt(q.x/H.x),c,smoothstep(-.01,.085,z));         // and so does the far water
+  }
+  c=mix(vec3(dot(c,vec3(.25,.6,.15))),c,1.09); c=c+c*(1.-c)*.05;          // clear, bright grade
+  { float hy=clamp(abs(up)/R.y*1.7,0.,1.); vec3 e=pow(c,vec3(1.,1.35,1.12))*mix(vec3(1.08,.80,.70),vec3(.80,.62,.96),hy); float g=step(1.001,dusk); e=mix(e,pow(c,vec3(.92,1.25,1.5))*mix(vec3(1.22,.86,.62),vec3(.84,.70,1.02),hy),g); c=mix(c,e,dusk-g); }
+  c+=(fract(52.9829*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5)/255.; // no colour banding
+  o=vec4(c,1);
+}
+</script>
+<script id="namefs" type="x-shader">#version 300 es
+precision highp float; uniform sampler2D word; uniform vec4 box; uniform vec3 ink; uniform float op; out vec4 o;
+void main(){ vec2 u=(gl_FragCoord.xy-box.xy)/box.zw; if(u.x<0.||u.x>1.||u.y<0.||u.y>1.) discard; float a=texture(word,u).a*op;
+ o=vec4(ink,a*(.55+.45*smoothstep(0.,.3,u.y))); }
+</script>
+<script id="trivs" type="x-shader">#version 300 es
+void main(){ gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1); }
+</script>
+<script id="veilfs" type="x-shader">#version 300 es
+precision highp float; uniform vec2 R; uniform float t,prog; out vec4 o;
+void main(){ vec2 u=gl_FragCoord.xy/R; float asp=R.x/R.y, x=u.x*asp, e=prog*asp;
+ float ex=e+(.022*sin(u.y*7.+t*1.1)+.012*sin(u.y*17.-t*1.7))*smoothstep(0.,.1,prog)-.02;
+ vec3 c=vec3(1); c-=vec3(.20,.18,.10)*exp(-max(x-ex,0.)*16.)*step(.001,prog);
+ if(x<ex+.004&&prog>.0){ float s=x*(5.2/max(.35,prog))+.35*sin(u.y*2.3+t*.5+x*1.7)+.22*sin(u.y*5.1-t*.7+x*3.)+.10*sin(x*21.+u.y*3.+t*.4);
+  float a=s*4.6, f=.5+.5*sin(a), g=cos(a), f2=.5+.5*sin(a*2.7+u.y*4.+t*.6);
+  vec3 k=mix(vec3(.47,.56,.95),vec3(.955,.965,1.),pow(f,.62)); k=mix(k,vec3(.80,.76,1.),.35*f2*(1.-f)); k+=vec3(.20)*pow(max(g,0.),8.)*(.4+.6*f2); k*=.95+.05*u.y;
+  k=mix(k,vec3(.50,.58,.95),exp(-(ex-x)*70.)*.6);
+  c=mix(c,k,smoothstep(.003,-.003,x-ex)*.96); }
+ o=vec4(c,1); }
+</script>
+<script id="orbfs" type="x-shader">#version 300 es
+precision highp float; uniform vec2 R; uniform float t,prog; out vec4 o;
+float h(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=mat2(.8,.6,-.6,.8)*p*2.03;a*=.5;}return v;}
+vec4 ball(vec2 q,vec2 c,float r,vec3 dark,vec3 mid,vec3 lit,float s,float tilt){
+ vec2 d=(q-c)/r; float l=length(d); vec4 res=vec4(mid*exp(-max(l-1.,0.)*3.4)*.75,0.);
+ if(l<1.02){ float z=sqrt(max(0.,1.-l*l)); float ca=cos(tilt),sa=sin(tilt); vec3 N=vec3(d.x*ca-d.y*sa,d.x*sa+d.y*ca,z);
+  vec2 uv=vec2(atan(N.x,N.z)+t*s,N.y*1.6); vec2 w=vec2(fb(uv*2.+s*9.),fb(uv*2.+5.));
+  float b=fb(vec2(uv.x*.9,uv.y*5.)+w*1.9); float st=smoothstep(.30,.70,b);
+  vec3 k=mix(dark,mid,st); k=mix(k,lit,smoothstep(.56,.82,b+.10*w.x)); k=mix(k,vec3(1),smoothstep(.70,.95,b)*.7);
+  float L=clamp(dot(normalize(vec3(-.45,.6,.7)),vec3(d,z)),0.,1.); k*=.35+1.0*L; k+=lit*pow(1.-z,3.)*.9;
+  res=vec4(k,smoothstep(1.02,.985,l)); }
+ return res; }
+void main(){ float p=prog, asp=R.x/R.y; vec2 q=(gl_FragCoord.xy-.5*R)/min(R.x,R.y); bool tall=asp<1.;
+ float m=smoothstep(.12,.52,p), f=smoothstep(.50,.60,p), out1=smoothstep(.72,1.,p); vec2 c0=tall?vec2(0,.05):vec2(.04,.04);
+ float ang=(1.-m)*-.35+p*5.*m*(1.-f); float sep=mix(tall?.34:.62,.0,m*m); vec2 ax=vec2(cos(ang),sin(ang)*.8);
+ vec2 e0=q-c0; float r0=length(e0)+.05, tw=log(r0)*1.5+t*.05+p*1.2; vec2 e1=mat2(cos(tw),sin(tw),-sin(tw),cos(tw))*e0; float swirl=fb(e1*2.6/pow(r0,.35)+4.);
+ vec3 c=mix(vec3(.035,.02,.12),vec3(.11,.055,.30),smoothstep(.35,.75,swirl)); 
+ float fl=exp(-pow((p-.55)/.035,2.)); c+=vec3(.45,.25,.9)*smoothstep(.52,.8,swirl)*(.25+.9*f*(1.-out1));
+ vec4 A=vec4(0),B=vec4(0),C=vec4(0); if(f<1.){ A=ball(q,c0-ax*sep,.25*(1.+.05*sin(t*1.7)),vec3(.01,.06,.42),vec3(.05,.33,.98),vec3(.42,.86,1.),.5,.35);
+ B=ball(q,c0+ax*sep,.22*(1.+.05*sin(t*2.1)),vec3(.36,.0,.05),vec3(.95,.09,.13),vec3(1.,.62,.42),-.6,-.4); }
+ if(f>0.) C=ball(q,c0,.40+.10*out1+.02*sin(t*1.3),vec3(.12,.01,.36),vec3(.47,.13,.95),vec3(.93,.60,1.),.7,.25);
+ vec3 two=mix(c+A.rgb*(1.-A.a)*.55,A.rgb,A.a); two=mix(two+B.rgb*(1.-B.a)*.5,B.rgb,B.a);
+ vec3 one=mix(c+C.rgb*(1.-C.a)*.7,C.rgb,C.a); c=mix(two,one,f);
+ float d=length(q-c0); float ring=(p-.55)*5.; c+=vec3(.9,.8,1.)*exp(-pow((d-ring)*22.,2.))*step(0.,ring)*exp(-ring*1.6);
+ c=mix(c,vec3(1),fl*exp(-d*d*2.2)); vec2 sc=gl_FragCoord.xy/R; c*=1.-.72*smoothstep(tall?.42:.46,.12,sc.y)*(tall?1.:smoothstep(.45,.72,sc.x)); c+=(h(gl_FragCoord.xy)-.5)/200.; o=vec4(c,1); }
+</script>
+<script type="module">
+import{create}from'./worlds.js';
+{
+const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const phone=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sky=$('sky'),LIGHT=new Set(['veil','axis']);
+/* how many screens of scrolling each world stays open for: change the numbers to make one longer or shorter */
+const plan=[['seals',1.9],['veil',2.2],['axis',2.3],['churn',2.2],['land',4.2],['depth',2.3],['mood',2.4],['path',4.6],['me',1.2]];
+let at=.55;const scenes=plan.map(([id,hold])=>{const a=at,b=a+1;at=b+hold;return{el:$(id),id,a,b,hold}}),SHUT=at,END=at+1.7;
+document.documentElement.classList.toggle('still',still);
+let pos=0,vel=0,T=6,last=0,vw=1,vh=1,scale=1;
+
+/* ---- small WebGL helpers ---- */
+function program(gl,vs,fs,names){const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(k);gl.shaderSource(h,$(s).textContent.trim());gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(s+': '+gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(fs+gl.getProgramInfoLog(p));const u={p};for(const n of names)u[n]=gl.getUniformLocation(p,n);return u}
+
+/* ---- the sky: Jihed's Endless Sky domain, with a word standing in it ---- */
+const Sky=(()=>{let gl,me,A,B,N,F={},X={},W,H,hz,tick=0,word='',ink=[.047,.165,.42],asp=3,drops=[];
+ const units=['wav','nearT','midT','farT','high','sky','mirror','word'];
+ const bind=(u,x)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x)};
+ const tex=(u,s,t,min)=>{const x=gl.createTexture();bind(u,x);for(const[k,v]of[[gl.TEXTURE_WRAP_S,s],[gl.TEXTURE_WRAP_T,t],[gl.TEXTURE_MIN_FILTER,min],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x};
+ function waves(){const N=256,g=(x,y,p,s)=>{x=(x%p+p)%p;y=(y%p+p)%p;let h=Math.imul(x,374761393)+Math.imul(y,668265263)+Math.imul(s,2246822519|0)|0;h=Math.imul(h^h>>>13,1274126177);const a=(h>>>16&255)/255*6.2832;return[Math.cos(a),Math.sin(a)]},f=t=>t*t*t*(t*(t*6-15)+10);
+ const n=(x,y,p,s)=>{const i=Math.floor(x),j=Math.floor(y),a=x-i,b=y-j,d=(I,J)=>{const v=g(i+I,j+J,p,s);return v[0]*(a-I)+v[1]*(b-J)},u=f(a),v=f(b);const A=d(0,0),B=d(1,0),C=d(0,1),D=d(1,1);return A+(B-A)*u+(C-A)*v+(A-B-C+D)*u*v};
+ const H=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=0,a=1,p=5;for(let o=0;o<4;o++){v+=a*n(x/N*p,y/N*p,p,o);a*=.46;p*=2}H[y*N+x]=v}
+ const D=new Uint8Array(N*N*4),c=v=>Math.max(0,Math.min(255,Math.round(v)));for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=y*N+x,e=H[y*N+(x+1)%N]-H[y*N+(x+N-1)%N],w=H[((y+1)%N)*N+x]-H[((y+N-1)%N)*N+x];D.set([c(127.5+e*900),c(127.5+w*900),c(127.5+H[k]*175),255],k*4)}return[D,N]}
+ async function start(ctx){gl=ctx;
+  const imgs=await Promise.all(['near','mid','far','high'].map(n=>new Promise((ok,no)=>{const m=new Image;m.onload=()=>ok(m);m.onerror=()=>no(Error(n));m.src='a/'+n+'.jpg'})));
+  await Promise.all([document.fonts.load('850 100px Anybody'),document.fonts.load('500 16px Onest')]).catch(()=>{});
+  A=program(gl,'vs','skyfs',['R','H','t']);B=program(gl,'vs','waterfs',['R','H','t','dpr','rip','nr','dusk']);N=program(gl,'trivs','namefs',['box','ink','op']);
+  for(const u of[A,B,N]){gl.useProgram(u.p);units.forEach((n,i)=>gl.uniform1i(gl.getUniformLocation(u.p,n),i))}
+  const C=gl.CLAMP_TO_EDGE,L=gl.LINEAR,mm=gl.LINEAR_MIPMAP_LINEAR,[D,n]=waves();X.fix=[tex(0,gl.REPEAT,gl.REPEAT,mm)];gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,D);gl.generateMipmap(gl.TEXTURE_2D);
+  imgs.forEach((m,i)=>{X.fix[i+1]=tex(i+1,gl.REPEAT,i<3?C:gl.REPEAT,mm);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D)});
+  X.raw=tex(5,C,C,L);X.sky=tex(5,C,C,L);X.mir=tex(6,C,C,L);X.word=tex(7,C,C,mm);X.out=tex(5,C,C,L);for(const k of['raw','sky','mir','out'])F[k]=gl.createFramebuffer();me.ok=true}
+ function write(s){word=s;if(!s)return;const c=document.createElement('canvas'),x=c.getContext('2d'),f='850 400px Anybody, Impact, sans-serif';c.width=2048;c.height=420;x.font=f;x.fontStretch='expanded';const m=x.measureText(s),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent;c.width=Math.ceil(w);c.height=Math.ceil(h);x.font=f;x.fontStretch='expanded';x.fillStyle='#fff';x.fillText(s,m.actualBoundingBoxLeft,h);asp=w/h;
+  bind(7,X.word);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D)}
+ function draw(s,zoom,rise,dusk,w,h,css){X.fix.forEach((x,i)=>bind(i,x));const re=w!==W||h!==H;if(re){W=w;H=h;hz=H-2*Math.round(H*(H>W?.40:.38)/2);
+   bind(5,X.out);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F.out);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X.out,0);
+   for(const[k,f]of[['raw',1],['sky',1],['mir',2]]){bind(5,X[k]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,Math.ceil(W/f),Math.ceil(hz/f),0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F[k]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X[k],0)}}
+  if(s!==word)write(s);
+  const use=u=>{gl.useProgram(u.p);gl.uniform2f(u.R,W,H);gl.uniform4f(u.H,hz,W*(H>W?.54:.6),H>W?.70:.94,H>W?1:0);gl.uniform1f(u.t,T)},tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
+  bind(5,null);bind(6,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F.raw);gl.viewport(0,0,W,hz);use(A);if(!re&&!still){const cut=Math.round(hz*.42);gl.enable(gl.SCISSOR_TEST);tick++&1?gl.scissor(0,cut,W,hz-cut):gl.scissor(0,0,W,cut)}tri();gl.disable(gl.SCISSOR_TEST);
+  const copy=(a,b,f)=>{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,F[a]);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,F[b]);gl.blitFramebuffer(0,0,W,hz,0,0,Math.ceil(W/f),Math.ceil(hz/f),gl.COLOR_BUFFER_BIT,f>1?gl.LINEAR:gl.NEAREST)};
+  copy('raw','sky',1);let bw=Math.min(W*.90,hz*.66*asp)*zoom,bh=bw/asp;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,F.sky);gl.useProgram(N.p);bind(7,X.word);gl.uniform4f(N.box,(W-bw)/2,-rise*bh+hz*.006,bw,bh);gl.uniform3f(N.ink,...(dusk>.5?[.24,.08,.32]:ink));gl.uniform1f(N.op,s?.97:0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);tri();gl.disable(gl.BLEND);copy('sky','mir',2);
+  bind(5,X.sky);bind(6,X.mir);gl.bindFramebuffer(gl.FRAMEBUFFER,F.out);gl.viewport(0,0,W,H);use(B);gl.uniform1f(B.dpr,W/css);gl.uniform1f(B.dusk,dusk);drops=drops.filter(d=>T-d[2]<6);gl.uniform1i(B.nr,drops.length);if(drops.length)gl.uniform4fv(B.rip,drops.flat());tri();return X.out}
+ function drop(x,y,s){const w=innerWidth,h=innerHeight,tall=h>w,dy=y-h*(tall?.6:.62);if(dy<h*.012)return;drops.push([(x-w*(tall?.54:.6))/dy,h*.9/dy,T,s]);if(drops.length>8)drops.shift()}
+ return me={start,draw,drop,ok:false}})();
+
+/* ---- one graphics engine for the whole page ---- */
+const canvas=$('gl'),ctx=canvas.getContext('webgl2',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'high-performance'});
+const chip=(()=>{const x=ctx&&ctx.getExtension('WEBGL_debug_renderer_info');return x?String(ctx.getParameter(x.UNMASKED_RENDERER_WEBGL)):''})();
+/* most Windows laptops run the browser on the small built-in chip, even with a big graphics card inside */
+const low=!phone&&/Intel|UHD|Iris|Vega|Radeon\(TM\) Graphics|SwiftShader|llvmpipe/i.test(chip)&&!/Arc/i.test(chip);
+const BUDGET=phone?.70e6:low?.90e6:1.7e6;
+const worlds=ctx?create({canvas,gl:ctx,phone,low,Sky,shader:i=>$(i).textContent.trim().replace(/^#version 300 es\s*/,''),calm:()=>still||Math.abs(vel)<.04}):null;
+let DT=.016,SNAP=true;const how=()=>({T,dt:DT,snap:SNAP,vw,vh,dpr:devicePixelRatio||1,scale,budget:BUDGET});
+
+const h2=id=>document.querySelector('#'+id+' h2'),marks=[...document.querySelectorAll('#mail b')],rows=[...document.querySelectorAll('#me .rows p')],asks=[...document.querySelectorAll('#ask div')],lines=[...document.querySelectorAll('#lines>div')],state=$('state'),stops=[...document.querySelectorAll('#strip li')];
+const wid={},heads={};let spots=null;const stretch=(id,a,b,k)=>{const w=Math.round(lerp(a,b,k));if(wid[id]!==w){wid[id]=w;(heads[id]??=h2(id)).style.setProperty('--w',w+'%')}};
+const mix3=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`;
+let moodInk=false;
+const play={
+ seals(p){stretch('seals',150,62,ss(.05,.6,p))},
+ veil(p){stretch('veil',60,150,ss(0,.7,p));const e=ss(.18,.52,p)*1.12*(1-ss(.68,.95,p)),x=(e-.02)*vw;spots??=marks.map(b=>{const q=b.getBoundingClientRect();return[q.left,q.width||1]});marks.forEach((b,i)=>{const h=e?clamp((x-spots[i][0])/spots[i][1]).toFixed(3):'0';if(b.h!==h)b.style.setProperty('--h',b.h=h)});const s=p<.30?'What you write':p<.74?'What the model sees':'What you get back';if(state.textContent!==s)state.textContent=s},
+ axis(p){stretch('axis',50,135,ss(0,.36,p));asks.forEach((d,i)=>{const k=(p-.40-i*.2)/.2;d.style.opacity=ss(0,.18,k)*(i===2?1:1-ss(.88,1,k));d.style.transform=`translateY(${(1-ss(0,.3,k))*40}px)`})},
+ churn(p){stretch('churn',62,118,ss(0,.6,p))},
+ land(p){stretch('land',130,90,ss(0,.3,p));h2('land').style.transform=`scale(${lerp(1,.46,ss(.12,.27,p))})`;const k=p>.69,w=worlds.all.land.wx??-1;$('land1').style.opacity=k?0:1;$('land2').style.opacity=k?1:0;for(const[e,s]of[['y0',1],['y1',-1]]){$(e).style.opacity=w>0?1:0;$(e).style.transform=`translate(${w*vw+(s>0?18:-18)}px,0) translateX(${s>0?0:-100}%)`}},
+ depth(p){stretch('depth',55,145,ss(.2,.6,p))},
+ mood(p){stretch('mood',70,130,ss(.1,.9,p));const dark=p>.645;moodInk=dark;$('mood').style.color=dark?'#1d1503':'#fff';lines.forEach((l,i)=>{const a=[.05,.36,.67][i],k=ss(a,a+.05,p)*(i===2?1:1-ss(a+.22,a+.27,p));l.style.opacity=k;l.style.transform=`translateY(${(1-ss(a,a+.07,p))*30}px)`;const v=ss(a+.10,a+.14,p),b=l.lastElementChild;b.style.opacity=v;b.style.transform=`translateY(${(1-v)*12}px)`})},
+ path(p){worlds.all.path.go=clamp(Math.abs(vel)*3);if(worlds.all.path.ready&&!still)stops.forEach((l,i)=>{const[x,y]=worlds.all.path.where(i),d=Math.abs(x-vw/2)/vw;l.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;l.style.opacity=vw<700?1-ss(.30,.62,d):1-ss(.42,.75,d)})},
+ me(p){rows.forEach((r,i)=>{const room=(r.w??=r.offsetWidth)-vw,a=vw*.35,b=-room-vw*.12;r.style.transform=`translate3d(${i%2?lerp(b,a,p):lerp(a,b,p)}px,0,0) skewX(${clamp(-vel*5,-14,14)}deg)`})}};
+
+/* ---- the finger frame: small and crooked, then as big as the screen ---- */
+function quad(e,i=0){const g=ss(0,.30,e),k=e<.3?0:((x)=>x*x*(3-2*x))((e-.3)/.7),s=Math.min(vw,vh),cx=vw/2,cy=vh*lerp(.56,.5,k),a=Math.min(vw*.34,s*.40)*g,b=s*.20*g,tilt=lerp(i%2?.09:-.10,0,k);
+ return[[-1,-.72],[1.06,-1.08],[.92,.80],[-1.1,1.04]].map(([x,y],j)=>{const X=x*a,Y=y*b,sx=j===1||j===2?1:-1,sy=j>1?1:-1,q=k*k*(1.9-.9*k);return[cx+lerp(X*Math.cos(tilt)-Y*Math.sin(tilt),sx*vw/2,q),cy+lerp(X*Math.sin(tilt)+Y*Math.cos(tilt),sy*vh/2,q)]})}
+const mark=document.querySelector('#frame path');
+function corners(Q){const s=.24;mark.setAttribute('d',Q.map((p,i)=>{const a=Q[(i+3)%4],b=Q[(i+1)%4],l=(q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,m=Math.min(d*s,70)/d;return[p[0]+(q[0]-p[0])*m,p[1]+(q[1]-p[1])*m]};return'M'+l(a)+'L'+p+'L'+l(b)}).join(''))}
+const nav=document.querySelector('nav'),lead=$('lead'),hello=$('hello');
+function show(el,on){const v=on?'visible':'hidden';if(el.style.visibility!==v)el.style.visibility=v}
+const mid=s=>s.a+.62,prog=(s,y)=>clamp((y-mid(s))/(s.b+s.hold+(s.id==='path'||s.id==='axis'?-.12:s.id==='me'?.5:s.id==='seals'||s.id==='veil'?.35:.15)-mid(s)));
+/* how each page arrives. 1 finger frame, 2 burst of light, 3 lifted silk, 4 push through, 5 rise into space, 6 bright parts first, 7 liquid, 8 rising water, 9 whip past, 10 clouds part */
+const FX={seals:1,veil:2,axis:3,churn:4,land:5,depth:6,mood:7,path:8,me:9,hello:10};
+const lookOf=(id,y)=>id==='veil'?(p=>ss(.18,.52,p)*1.12*(1-ss(.68,.95,p)))(prog(scenes[1],y)):prog(scenes.find(s=>s.id===id),y);
+const skyAt=(id,y)=>id==='hello'?{word:'Hello',zoom:lerp(.7,1,ss(SHUT+.2,END-.2,y)),rise:lerp(.55,0,ss(SHUT+.5,END-.2,y)),dusk:1}:{word:'Jihed',zoom:1+y*y*.35,rise:0,dusk:0};
+const pic=(id,y)=>id==='sky'||id==='hello'?{id,sky:skyAt(id,y)}:{id,p:lookOf(id,y)};
+const list=[{id:'sky',el:sky,a:-9,b:-8},...scenes,{id:'hello',el:sky,a:SHUT,b:SHUT+1.1}];
+const move=(kind,e,leaving)=>{const s=e*e*e*(e*(e*6-15)+10);return kind===4?`scale(${leaving?1+s*1.1:.7+.3*s})`:kind===5?`translateY(${leaving?s*70:(s-1)*45}vh)`:kind===9?`translateX(${leaving?-s*80:(1-s)*80}vw)`:'none'};
+function render(){const y=pos;let j=list.length-1;while(j>0&&y<=list[j].a)j--;const B=list[j],A=list[j-1],e=j?clamp((y-B.a)/(B.b-B.a)):1,kind=FX[B.id]||0,mix=e<1;let Q=null,k=1;
+ for(const s of scenes){const on=s===B||mix&&s===A;show(s.el,on)}
+ const home=B.id==='sky'||B.id==='hello'||mix&&A.id==='sky';show(sky,home);
+ if(mix&&kind===1){Q=quad(e);k=clamp(Math.max(...Q.map(p=>Math.max(Math.abs(p[0]/vw*2-1),Math.abs(p[1]/vh*2-1))))*1.01,.05,1)}
+ worlds.frame(mix?{A:pic(A.id,y),B:pic(B.id,y),e,kind,quad:Q,k}:{A:pic(B.id,y)},how());
+ for(const s of[mix&&A,B]){if(!s||s.el===sky)continue;const st=s.el.style,leaving=s!==B;play[s.id](prog(s,y));
+  if(Q&&!leaving){const un=(v,c)=>((v-c)/k+c).toFixed(1)+'px';st.clipPath=`polygon(${Q.map(p=>un(p[0],vw/2)+' '+un(p[1],vh/2)).join(',')})`;st.transform=`scale(${k})`;st.opacity=1}
+  else{st.clipPath='none';st.transform=mix?move(kind,e,leaving):'none';st.opacity=!mix?1:leaving?1-ss(.02,kind===9||kind===5?.55:.34,e):ss(kind===9||kind===5?.45:.60,.96,e)}}
+ mark.parentNode.style.opacity=Q?1:0;if(Q)corners(Q);
+ if(home){const end=B.id==='hello';sky.style.opacity=end?ss(SHUT+.7,END-.3,y):1-ss(.25,.7,y);show(lead,!end&&y<.7);show(hello,end)}else{show(lead,false);show(hello,false)}
+ const lead2=mix&&e<.5?A:B,ink=LIGHT.has(lead2.id)||lead2.id==='mood'&&moodInk?'#0c0f24':'#fff';if(nav.ink!==ink)nav.style.color=nav.ink=ink}
+
+function measure(){vw=innerWidth;vh=sky.clientHeight;spots=null;rows.forEach(r=>r.w=undefined);$('track').style.height=(END+1)*100+'vh'}
+/* pace: fast screens (120, 144, 165 Hz) don't need every frame drawn. Aim for about 60 a second, then lower the sharpness if the chip can't keep up */
+const gaps=[];let hz=60,every=1,count=0,sum=0,seen=0,worst=0,busy=true,drawn=0;
+function loop(now){requestAnimationFrame(loop);if(loop.t){const g=now-loop.t;if(gaps.length<60){gaps.push(g);if(gaps.length===60){hz=1000/[...gaps].sort((a,b)=>a-b)[15];every=Math.max(1,Math.round(hz/60))}}}loop.t=now;
+ if(++count%every)return;const ms=now-last;last=now;const dt=Math.min(.05,(ms||16)/1000);DT=dt;SNAP=false;const goal=clamp(scrollY/innerHeight,0,END+.02),was=pos;pos=lerp(pos,goal,1-Math.exp(-dt*7.5));if(Math.abs(goal-pos)<.0004)pos=goal;
+ vel=lerp(vel,(pos-was)/Math.max(dt,.004),.18);T+=dt*(1+Math.min(16,Math.abs(vel)*9));render();drawn++;
+ if(ms<400){sum+=ms;seen++;worst=Math.max(worst,ms)}if(seen>=45){const avg=sum/seen,want=1000*every/hz;if(avg>want*1.28&&!busy){if(scale>.5)scale=Math.max(.5,scale*.86);else if(every*1000/hz<30)every++}
+  if(meter)meter.textContent=`${Math.round(1000/avg)} fps (screen ${Math.round(hz)} Hz, drawing 1 in ${every})\nslowest frame ${Math.round(worst)} ms\nsharpness ${Math.round(scale*100)}% of ${canvas.width}x${canvas.height}\n${chip.replace(/ANGLE \(|Direct3D.*/g,'').slice(0,60)}`;sum=seen=worst=0}}
+let meter=null;const speed=()=>{if(meter){meter.remove();meter=null;return}meter=document.createElement('div');meter.id='meter';document.body.append(meter)};if(location.hash==='#fps')speed();
+/* for people who asked their system for less motion, or whose browser has no 3D: the same pages, one under the other */
+async function frozen(){document.documentElement.classList.add('still');measure();rows.forEach(r=>{r.style.cssText='white-space:normal;width:auto;font-size:min(9vw,80px);padding:0 5vw'});asks.forEach(d=>d.style.display='none');const c=hello.cloneNode(true);c.querySelectorAll('button').forEach(b=>b.remove());c.querySelector('#mailto').removeAttribute('id');c.style.cssText='background:#4a0710;padding:60px 5vw;position:relative;visibility:visible';$('me').after(c);c.id='contact';show(lead,true);show(hello,false);document.body.classList.add('stills');
+ if(!worlds||!Sky.ok)return;await worlds.loadAll();const keep=(el,o)=>{worlds.frame(o,how());const cv=document.createElement('canvas');cv.width=canvas.width;cv.height=canvas.height;cv.getContext('2d').drawImage(canvas,0,0);el.prepend(cv)};
+ keep(sky,{A:{id:'sky',sky:skyAt('sky',0)}});for(const[id]of plan){if(id==='me')continue;const p=id==='veil'?.6:id==='axis'?.36:id==='land'?.61:id==='path'?.13:.8;keep($(id),{A:{id,p:id==='veil'?1.12:p}});play[id](p)}}
+const target=id=>{if(id==='sky')return 0;if(id==='hello')return END;const s=scenes.find(s=>s.id===id);return s.b+.12};
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{$('menu').open=false;e.preventDefault();const id=a.dataset.go;if(still){$(id==='hello'?'contact':id)?.scrollIntoView();return}pos=Math.max(0,target(id)-.6);scrollTo({top:target(id)*innerHeight,behavior:'instant'})}));
+addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').open=false});
+$('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('jihedbenmessaoud@gmail.com');b.textContent='Copied'}catch{getSelection().selectAllChildren($('mailto'));b.textContent='Selected, now copy it'}setTimeout(()=>b.textContent='Copy email',2500)});
+let px=0,py=0;addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>90){px=e.clientX;py=e.clientY;Sky.drop(px,py,.5)}});addEventListener('pointerdown',e=>Sky.drop(e.clientX,e.clientY,1));
+addEventListener('resize',measure);document.fonts?.ready.then(measure);measure();
+window.__at=(id,p)=>{if(id==='sky')return p;if(id==='hello')return END;const s=scenes.find(s=>s.id===id);return p<0?s.a+.45:mid(s)+p*(s.b+s.hold+(id==='path'||id==='axis'?-.12:id==='seals'||id==='veil'?.35:.15)-mid(s))};
+window.__load=()=>worlds.loadAll();window.__mid=(id,e)=>{const s=list.find(s=>s.id===id);return s.a+e*(s.b-s.a)};
+window.__seek=(y,t)=>{SNAP=true;pos=y;T=t||9;vel=0;render()};
+(async()=>{if(!ctx)return frozen();try{await Sky.start(ctx)}catch(e){console.warn(e);return frozen()}if(still)return frozen();
+ document.body.classList.add('gl');worlds.warm();render();if(location.hash==='#film')return;requestAnimationFrame(loop);const bar=$('load');setTimeout(()=>worlds.loadAll(k=>{bar.style.transform=`scaleX(${k})`;if(k===1){bar.style.opacity=0;busy=false}}),700)})();
+}
+</script></body></html>
