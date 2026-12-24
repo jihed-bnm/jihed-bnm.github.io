@@ -14,7 +14,7 @@
 @font-face{font-family:Onest;src:url(a/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--ink:#0c2a6b;--void:#120a35;--paper:#fff;--gold:#ffc65c;--red:#f4412c}
 *{box-sizing:border-box;min-width:0}
-html{background:#7fb4ec}
+html{background:#7fb4ec;scrollbar-width:none}html::-webkit-scrollbar{display:none}
 body{margin:0;font:500 17px/1.5 Onest,system-ui,sans-serif;color:#fff;overflow-x:clip}
 h1,h2,p{margin:0}
 h2{font:800 clamp(46px,10.5vw,148px)/.88 Anybody,Impact,sans-serif;font-stretch:var(--w,100%);letter-spacing:-.02em}
@@ -51,11 +51,13 @@ nav ul{position:absolute;right:0;top:48px;margin:0;padding:10px;list-style:none;
 #lead{position:absolute;left:max(5vw,20px);right:20px;bottom:calc(100lvh - 100svh + 40px);max-width:32ch;font-size:clamp(20px,2.3vw,30px);line-height:1.25;font-weight:600;text-shadow:0 1px 18px #0b3a8c}
 #hello{position:absolute;left:max(5vw,20px);right:max(5vw,20px);bottom:calc(100lvh - 100svh + 40px);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:end;justify-content:space-between;visibility:hidden}
 #cred{order:3;width:100%;font-size:14px;font-weight:500}#speed{font:600 14px/1 Onest,sans-serif;min-height:40px;padding:0 14px;margin-top:10px;border:1px solid #fff;border-radius:4px;background:none;color:#fff;cursor:pointer}#cred summary{cursor:pointer;min-height:30px;width:max-content}#hello #cred p{font-size:14px;font-weight:500;line-height:1.45;max-width:80ch}#mailto{user-select:all;overflow-wrap:anywhere}button.link{border:0;font:650 17px/1 Onest,sans-serif;cursor:pointer}.row{display:flex;flex-wrap:wrap;gap:12px}
+#cue{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:17px}#cue::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);animation:nod 1.6s ease-in-out infinite}@keyframes nod{50%{transform:translateY(6px) rotate(45deg)}}.still #cue{display:none}
+#hello #off{font-size:17px;line-height:1.45;font-weight:500;max-width:34ch}
 #hello p{font-size:clamp(20px,2.3vw,30px);line-height:1.25;font-weight:600;max-width:30ch;text-shadow:0 1px 18px #3a2a6c}
 </style>
 <section class="scene" id="sky"><h1>Jihed</h1>
-<p id="lead">Engineering student in Tunisia. I build tools for language models, and worlds you open with your hands.</p>
-<div id="hello"><p>Working on something interesting? Write to me.<br><span id="mailto">jihedbenmessaoud@gmail.com</span></p><details id="cred"><summary>Credits</summary><p>Satellite pictures: <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, 2017 and 2024), CC BY 4.0 for 2016 and CC BY-NC-SA 4.0 for 2024. Globe and Landsat 8 model: NASA. People: Microsoft Rocketbox, MIT. Photo with depth: Middlebury Stereo 2014. 3D: three.js.</p></details><div class="row"><button class="link" id="copy" type="button">Copy email</button><a class="link" href="https://github.com/jihed-bnm">GitHub</a></div></div></section>
+<p id="lead">Engineering student in Tunisia. I build tools for language models, and worlds you open with your hands.<span id="cue">Scroll to look around</span></p>
+<div id="hello"><p>Working on something interesting? Write to me.<br><span id="mailto">jihedbenmessaoud@gmail.com</span></p><p id="off">Away from the keyboard: anime, the gym, basketball, K-dramas and sad Japanese novels.</p><details id="cred"><summary>Credits</summary><p>Satellite pictures: <a href="https://cloudless.eox.at">EOxCloudless</a> by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016, 2017 and 2024), CC BY 4.0 for 2016 and CC BY-NC-SA 4.0 for 2024. Globe and Landsat 8 model: NASA. People: Microsoft Rocketbox, MIT. Photo with depth: Middlebury Stereo 2014. 3D: three.js.</p></details><div class="row"><button class="link" id="copy" type="button">Copy email</button><a class="link" href="https://github.com/jihed-bnm">GitHub</a></div></div></section>
 
 <style>
 #seals{background:var(--void)}
@@ -137,7 +139,7 @@ nav ul{position:absolute;right:0;top:48px;margin:0;padding:10px;list-style:none;
 #strip{margin:0;padding:0;list-style:none}
 #strip li{position:absolute;left:0;top:0;width:min(430px,82vw);text-align:center;text-shadow:0 1px 3px #2a206a90,0 0 26px #2a206ae0;will-change:transform}
 #strip time{font-weight:650;font-size:18px}#strip h3{margin:4px 0 8px;font:800 clamp(32px,3.7vw,54px)/.96 Anybody,sans-serif;letter-spacing:-.015em}#strip p{font-size:17px;line-height:1.42;max-width:34ch;margin:0 auto}
-.still #strip{position:relative;display:flex;flex-wrap:wrap;gap:34px 26px;padding:250px 5vw 60px}.still #strip li{position:relative;transform:none!important;opacity:1!important;text-align:left;width:min(300px,80vw)}.still #strip p{margin:0}.still #path,.still #me{height:auto}.still #me .rows{position:relative;padding:70px 0}
+.still #strip{position:relative;display:flex;flex-wrap:wrap;gap:34px 26px;padding:250px 5vw 60px}.still #strip li{position:relative;transform:none!important;opacity:1!important;text-align:left;width:min(300px,80vw)}.still #strip p{margin:0}.still #path{height:auto}
 </style>
 <section class="scene" id="path"><h2 class="big">The way here</h2>
 <ol id="strip">
@@ -151,13 +153,7 @@ nav ul{position:absolute;right:0;top:48px;margin:0;padding:10px;list-style:none;
 </ol></section>
 
 <style>
-#me{background:var(--red)}
-#me .rows{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.5vh}
-#me .rows p{white-space:nowrap;font:850 min(15vh,23vw)/.96 Anybody,Impact,sans-serif;letter-spacing:-.02em;will-change:transform;width:max-content}
-#me .rows p:nth-child(even){color:#4a0710}
-#me h2{position:absolute;width:1px;height:1px;overflow:hidden}
 </style>
-<section class="scene" id="me"><h2>Outside of code</h2><div class="rows"><p>Anime openings, never skipped</p><p>Push day, pull day, leg day</p><p>Basketball with the ISG team</p><p>One more K-drama episode</p><p>Japanese novels, the sad ones</p></div></section>
 <div id="track"></div>
 
 <script id="vs" type="x-shader">#version 300 es
@@ -328,22 +324,24 @@ void main(){ float p=prog, asp=R.x/R.y; vec2 q=(gl_FragCoord.xy-.5*R)/min(R.x,R.
  c=mix(c,vec3(1),fl*exp(-d*d*2.2)); vec2 sc=gl_FragCoord.xy/R; c*=1.-.72*smoothstep(tall?.42:.46,.12,sc.y)*(tall?1.:smoothstep(.45,.72,sc.x)); c+=(h(gl_FragCoord.xy)-.5)/200.; o=vec4(c,1); }
 </script>
 <script type="module">
-import{create}from'./worlds.js?v=4';
+import{create}from'./worlds.js?v=5';
 {
 const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a+(b-a)*k,ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
 const phone=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sky=$('sky'),LIGHT=new Set(['veil','axis']);
 /* how many screens of scrolling each world stays open for: change the numbers to make one longer or shorter */
-const plan=[['seals',1.9],['veil',2.2],['axis',2.3],['churn',2.2],['land',4.2],['depth',2.3],['mood',2.4],['path',4.6],['me',1.2]];
+const plan=[['seals',1.9],['veil',2.2],['axis',2.3],['churn',2.2],['land',4.2],['depth',2.3],['mood',2.4],['path',4.6]];
 let at=.55;const scenes=plan.map(([id,hold])=>{const a=at,b=a+1;at=b+hold;return{el:$(id),id,a,b,hold}}),SHUT=at,END=at+1.7;
 document.documentElement.classList.toggle('still',still);
+/* a reload starts at the beginning; coming back from a link returns to where you were */
+const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';if(!back)history.scrollRestoration='manual';addEventListener('pagehide',()=>history.scrollRestoration='auto');
 let pos=0,vel=0,T=6,last=0,vw=1,vh=1;
 
 /* ---- small WebGL helpers ---- */
 function program(gl,vs,fs,names){const p=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const h=gl.createShader(k);gl.shaderSource(h,$(s).textContent.trim());gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(s+': '+gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(fs+gl.getProgramInfoLog(p));const u={p};for(const n of names)u[n]=gl.getUniformLocation(p,n);return u}
 
 /* ---- the sky: Jihed's Endless Sky domain, with a word standing in it ---- */
-const Sky=(()=>{let gl,me,A,B,N,F={},X={},W,H,hz,tick=0,word='',ink=[.047,.165,.42],asp=3,drops=[];
+const Sky=(()=>{let gl,me,A,B,N,F={},X={},W,H,hz,turn=0,word='';const sets=new Map();let none;let ink=[.047,.165,.42],asp=3,drops=[];
  const units=['wav','nearT','midT','farT','high','sky','mirror','word'];
  const bind=(u,x)=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x)};
  const tex=(u,s,t,min)=>{const x=gl.createTexture();bind(u,x);for(const[k,v]of[[gl.TEXTURE_WRAP_S,s],[gl.TEXTURE_WRAP_T,t],[gl.TEXTURE_MIN_FILTER,min],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x};
@@ -358,15 +356,16 @@ const Sky=(()=>{let gl,me,A,B,N,F={},X={},W,H,hz,tick=0,word='',ink=[.047,.165,.
   for(const u of[A,B,N]){gl.useProgram(u.p);units.forEach((n,i)=>gl.uniform1i(gl.getUniformLocation(u.p,n),i))}
   const C=gl.CLAMP_TO_EDGE,L=gl.LINEAR,mm=gl.LINEAR_MIPMAP_LINEAR,[D,n]=waves();X.fix=[tex(0,gl.REPEAT,gl.REPEAT,mm)];gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,n,n,0,gl.RGBA,gl.UNSIGNED_BYTE,D);gl.generateMipmap(gl.TEXTURE_2D);
   imgs.forEach((m,i)=>{X.fix[i+1]=tex(i+1,gl.REPEAT,i<3?C:gl.REPEAT,mm);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m);gl.generateMipmap(gl.TEXTURE_2D)});
-  X.raw=tex(5,C,C,L);X.sky=tex(5,C,C,L);X.mir=tex(6,C,C,L);X.word=tex(7,C,C,mm);X.out=tex(5,C,C,L);for(const k of['raw','sky','mir','out'])F[k]=gl.createFramebuffer();me.ok=true}
+  X.word=tex(7,C,C,mm);me.ok=true}
+ const room=()=>{const C=gl.CLAMP_TO_EDGE,L=gl.LINEAR,o={x:{},f:{},tick:0,seen:-99};for(const k of['raw','sky','mir','out']){o.x[k]=tex(5,C,C,L);o.f[k]=gl.createFramebuffer()}return o};
  function write(s){word=s;if(!s)return;const c=document.createElement('canvas'),x=c.getContext('2d'),f='850 400px Anybody, Impact, sans-serif';c.width=2048;c.height=420;x.font=f;x.fontStretch='expanded';const m=x.measureText(s),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent;c.width=Math.ceil(w);c.height=Math.ceil(h);x.font=f;x.fontStretch='expanded';x.fillStyle='#fff';x.fillText(s,m.actualBoundingBoxLeft,h);asp=w/h;
   bind(7,X.word);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D)}
- function draw(s,zoom,rise,dusk,w,h,css){X.fix.forEach((x,i)=>bind(i,x));const re=w!==W||h!==H;if(re){W=w;H=h;hz=H-2*Math.round(H*(H>W?.40:.38)/2);
+ function draw(s,zoom,rise,dusk,w,h,css,slot=''){const key=slot+(rest?1:0);let S=sets.get(key);if(!S)sets.set(key,S=room());Object.assign(X,S.x);Object.assign(F,S.f);W=S.w;H=S.h;hz=S.hz;turn++;const old=turn-S.seen>8;S.seen=turn;X.fix.forEach((x,i)=>bind(i,x));const size=w!==W||h!==H,re=size||old;if(size){S.w=W=w;S.h=H=h;S.hz=hz=H-2*Math.round(H*(H>W?.40:.38)/2);
    bind(5,X.out);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F.out);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X.out,0);
    for(const[k,f]of[['raw',1],['sky',1],['mir',2]]){bind(5,X[k]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,Math.ceil(W/f),Math.ceil(hz/f),0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F[k]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X[k],0)}}
-  if(s!==word)write(s);
+  if(s&&s!==word)write(s);
   const use=u=>{gl.useProgram(u.p);gl.uniform2f(u.R,W,H);gl.uniform4f(u.H,hz,W*(H>W?.54:.6),H>W?.70:.94,H>W?1:0);gl.uniform1f(u.t,T)},tri=()=>gl.drawArrays(gl.TRIANGLES,0,3);
-  bind(5,null);bind(6,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F.raw);gl.viewport(0,0,W,hz);use(A);if(!re&&!still){const cut=Math.round(hz*.42);gl.enable(gl.SCISSOR_TEST);tick++&1?gl.scissor(0,cut,W,hz-cut):gl.scissor(0,0,W,cut)}tri();gl.disable(gl.SCISSOR_TEST);
+  bind(5,null);bind(6,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F.raw);gl.viewport(0,0,W,hz);use(A);if(!re&&!still){const cut=Math.round(hz*.42);gl.enable(gl.SCISSOR_TEST);S.tick++&1?gl.scissor(0,cut,W,hz-cut):gl.scissor(0,0,W,cut)}tri();gl.disable(gl.SCISSOR_TEST);
   const copy=(a,b,f)=>{gl.bindFramebuffer(gl.READ_FRAMEBUFFER,F[a]);gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,F[b]);gl.blitFramebuffer(0,0,W,hz,0,0,Math.ceil(W/f),Math.ceil(hz/f),gl.COLOR_BUFFER_BIT,f>1?gl.LINEAR:gl.NEAREST)};
   copy('raw','sky',1);let bw=Math.min(W*.90,hz*.66*asp)*zoom,bh=bw/asp;
   gl.bindFramebuffer(gl.FRAMEBUFFER,F.sky);gl.useProgram(N.p);bind(7,X.word);gl.uniform4f(N.box,(W-bw)/2,-rise*bh+hz*.006,bw,bh);gl.uniform3f(N.ink,...(dusk>.5?[.24,.08,.32]:ink));gl.uniform1f(N.op,s?.97:0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);tri();gl.disable(gl.BLEND);copy('sky','mir',2);
@@ -379,15 +378,15 @@ const canvas=$('gl'),ctx=canvas.getContext('webgl2',{antialias:false,alpha:false
 const chip=(()=>{const x=ctx&&ctx.getExtension('WEBGL_debug_renderer_info');return x?String(ctx.getParameter(x.UNMASKED_RENDERER_WEBGL)):''})();
 /* most Windows laptops run the browser on the small built-in chip, even with a big graphics card inside */
 const low=!phone&&/Intel|UHD|Iris|Vega|Radeon\(TM\) Graphics|SwiftShader|llvmpipe/i.test(chip)&&!/Arc/i.test(chip);
-/* the picture is always as sharp as the screen (up to 2 pixels per point) whenever the page is standing still.
-   while it moves, a slow chip may draw a little softer, never below 70%, and each page learns its own level */
-const BUDGET=phone?1.4e6:low?2.3e6:4.2e6,LEAST=.7;
-const first=phone?.85:low?.85:1,soft={},easy={};let rest=true;const quality=id=>id==='sky'?soft.sky??1:rest?easy[id]??1:Math.min(easy[id]??1,soft[id]??=id==='churn'&&(low||phone)?.75:first);
+/* standing still: as sharp as the screen, up to 2 pixels per point.
+   moving: one lighter size for everything, so each frame is quick and nothing is rebuilt on the way. it adjusts itself to the chip */
+const BUDGET=phone?1.4e6:low?2.3e6:4.2e6,LEAST=low?.5:.55;
+let rest=true,motion=low?.6:phone?.7:1,roof=1;const easy=low?{path:.85}:{};const quality=id=>rest?easy[id]??1:motion;
 const worlds=ctx?create({canvas,gl:ctx,phone,low,Sky,shader:i=>$(i).textContent.trim().replace(/^#version 300 es\s*/,''),calm:()=>still||Math.abs(vel)<.04}):null;
 let DT=.016,SNAP=true;const how=()=>({T,dt:DT,snap:SNAP,vw,vh,dpr:devicePixelRatio||1,rest,quality,budget:BUDGET});
 
-const h2=id=>document.querySelector('#'+id+' h2'),marks=[...document.querySelectorAll('#mail b')],rows=[...document.querySelectorAll('#me .rows p')],asks=[...document.querySelectorAll('#ask div')],lines=[...document.querySelectorAll('#lines>div')],state=$('state'),stops=[...document.querySelectorAll('#strip li')];
-const wid={},heads={};let spots=null;const stretch=(id,a,b,k)=>{const w=Math.round(lerp(a,b,k));if(wid[id]!==w){wid[id]=w;(heads[id]??=h2(id)).style.setProperty('--w',w+'%')}};
+const h2=id=>document.querySelector('#'+id+' h2'),marks=[...document.querySelectorAll('#mail b')],asks=[...document.querySelectorAll('#ask div')],lines=[...document.querySelectorAll('#lines>div')],state=$('state'),stops=[...document.querySelectorAll('#strip li')];
+const wid={},heads={};let spots=null;let count=0;const stretch=(id,a,b,k)=>{const w=Math.round(lerp(a,b,k));if(low&&!rest&&count&1)return;if(wid[id]!==w){wid[id]=w;(heads[id]??=h2(id)).style.setProperty('--w',w+'%')}};
 const mix3=(a,b,k)=>`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join(',')})`;
 let moodInk=false;
 const play={
@@ -398,8 +397,7 @@ const play={
  land(p){stretch('land',130,90,ss(0,.3,p));h2('land').style.transform=`scale(${lerp(1,.46,ss(.12,.27,p))})`;const k=p>.69,w=worlds.all.land.wx??-1;$('land1').style.opacity=k?0:1;$('land2').style.opacity=k?1:0;for(const[e,s]of[['y0',1],['y1',-1]]){$(e).style.opacity=w>0?1:0;$(e).style.transform=`translate(${w*vw+(s>0?18:-18)}px,0) translateX(${s>0?0:-100}%)`}},
  depth(p){stretch('depth',55,145,ss(.2,.6,p))},
  mood(p){stretch('mood',70,130,ss(.1,.9,p));const dark=p>.645;moodInk=dark;$('mood').style.color=dark?'#1d1503':'#fff';lines.forEach((l,i)=>{const a=[.05,.36,.67][i],k=ss(a,a+.05,p)*(i===2?1:1-ss(a+.22,a+.27,p));l.style.opacity=k;l.style.transform=`translateY(${(1-ss(a,a+.07,p))*30}px)`;const v=ss(a+.10,a+.14,p),b=l.lastElementChild;b.style.opacity=v;b.style.transform=`translateY(${(1-v)*12}px)`})},
- path(p){worlds.all.path.go=clamp(Math.abs(vel)*3);if(worlds.all.path.ready&&!still)stops.forEach((l,i)=>{const[x,y]=worlds.all.path.where(i),d=Math.abs(x-vw/2)/vw;l.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;l.style.opacity=vw<700?1-ss(.30,.62,d):1-ss(.42,.75,d)})},
- me(p){rows.forEach((r,i)=>{const room=(r.w??=r.offsetWidth)-vw,a=vw*.35,b=-room-vw*.12;r.style.transform=`translate3d(${i%2?lerp(b,a,p):lerp(a,b,p)}px,0,0) skewX(${clamp(-vel*5,-14,14)}deg)`})}};
+ path(p){worlds.all.path.go=clamp(Math.abs(vel)*3);if(worlds.all.path.ready&&!still)stops.forEach((l,i)=>{const[x,y]=worlds.all.path.where(i),d=Math.abs(x-vw/2)/vw;l.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;l.style.opacity=vw<700?1-ss(.30,.62,d):1-ss(.42,.75,d)})}};
 
 /* ---- the finger frame: small and crooked, then as big as the screen ---- */
 function quad(e,i=0){const g=ss(0,.30,e),k=e<.3?0:((x)=>x*x*(3-2*x))((e-.3)/.7),s=Math.min(vw,vh),cx=vw/2,cy=vh*lerp(.56,.5,k),a=Math.min(vw*.34,s*.40)*g,b=s*.20*g,tilt=lerp(i%2?.09:-.10,0,k);
@@ -408,14 +406,14 @@ const mark=document.querySelector('#frame path');
 function corners(Q){const s=.24;mark.setAttribute('d',Q.map((p,i)=>{const a=Q[(i+3)%4],b=Q[(i+1)%4],l=(q)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,m=Math.min(d*s,70)/d;return[p[0]+(q[0]-p[0])*m,p[1]+(q[1]-p[1])*m]};return'M'+l(a)+'L'+p+'L'+l(b)}).join(''))}
 const nav=document.querySelector('nav'),lead=$('lead'),hello=$('hello');
 function show(el,on){const v=on?'visible':'hidden';if(el.style.visibility!==v)el.style.visibility=v}
-const mid=s=>s.a+.62,prog=(s,y)=>clamp((y-mid(s))/(s.b+s.hold+(s.id==='path'||s.id==='axis'?-.12:s.id==='me'?.5:s.id==='seals'||s.id==='veil'?.35:.15)-mid(s)));
-/* how each page arrives. 1 finger frame, 2 burst of light, 3 lifted silk, 4 push through, 5 rise into space, 6 bright parts first, 7 liquid, 8 rising water, 9 whip past, 10 clouds part */
-const FX={seals:1,veil:2,axis:3,churn:4,land:5,depth:6,mood:7,path:8,me:9,hello:10};
+const mid=s=>s.a+.62,prog=(s,y)=>clamp((y-mid(s))/(s.b+s.hold+(s.id==='path'||s.id==='axis'?-.12:s.id==='seals'||s.id==='veil'?.35:.15)-mid(s)));
+/* how each page arrives. 1 finger frame, 2 burst of light, 3 lifted silk, 4 push through, 5 rise into space, 6 bright parts first, 7 liquid, 8 rising water, 10 clouds part */
+const FX={seals:1,veil:2,axis:3,churn:4,land:5,depth:6,mood:7,path:8,hello:10};
 const lookOf=(id,y)=>id==='veil'?(p=>ss(.18,.52,p)*1.12*(1-ss(.68,.95,p)))(prog(scenes[1],y)):prog(scenes.find(s=>s.id===id),y);
-const skyAt=(id,y)=>id==='hello'?{word:'Hello',zoom:lerp(.7,1,ss(SHUT+.2,END-.2,y)),rise:lerp(.55,0,ss(SHUT+.5,END-.2,y)),dusk:1}:{word:'Jihed',zoom:1+y*y*.35,rise:0,dusk:0};
+const skyAt=(id,y)=>id==='hello'?{word:'Hello',zoom:lerp(.7,1,ss(SHUT+.2,END-.2,y)),rise:lerp(1.08,0,ss(SHUT+.72,END-.05,y)),dusk:1}:{word:'Jihed',zoom:1+y*y*.35,rise:0,dusk:0};
 const pic=(id,y)=>id==='sky'||id==='hello'?{id,sky:skyAt(id,y)}:{id,p:lookOf(id,y)};
 const list=[{id:'sky',el:sky,a:-9,b:-8},...scenes,{id:'hello',el:sky,a:SHUT,b:SHUT+1.1}];
-const move=(kind,e,leaving)=>{const s=e*e*e*(e*(e*6-15)+10);return kind===4?`scale(${leaving?1+s*1.1:.7+.3*s})`:kind===5?`translateY(${leaving?s*70:(s-1)*45}vh)`:kind===9?`translateX(${leaving?-s*80:(1-s)*80}vw)`:'none'};
+const move=(kind,e,leaving)=>{const s=e*e*e*(e*(e*6-15)+10);return kind===4?`scale(${leaving?1+s*1.1:.7+.3*s})`:kind===5?`translateY(${leaving?s*70:(s-1)*45}vh)`:'none'};
 function render(){const y=pos;let j=list.length-1;while(j>0&&y<=list[j].a)j--;const B=list[j],A=list[j-1],e=j?clamp((y-B.a)/(B.b-B.a)):1,kind=FX[B.id]||0,mix=e<1;let Q=null,k=1;
  for(const s of scenes){const on=s===B||mix&&s===A;show(s.el,on)}
  const home=B.id==='sky'||B.id==='hello'||mix&&A.id==='sky';show(sky,home);
@@ -423,34 +421,36 @@ function render(){const y=pos;let j=list.length-1;while(j>0&&y<=list[j].a)j--;co
  shown=mix?A.id+'+'+B.id:B.id==='hello'?'sky':B.id;worlds.frame(mix?{A:pic(A.id,y),B:pic(B.id,y),e,kind,quad:Q,k}:{A:pic(B.id,y)},how());
  for(const s of[mix&&A,B]){if(!s||s.el===sky)continue;const st=s.el.style,leaving=s!==B;play[s.id](prog(s,y));
   if(Q&&!leaving){const un=(v,c)=>((v-c)/k+c).toFixed(1)+'px';st.clipPath=`polygon(${Q.map(p=>un(p[0],vw/2)+' '+un(p[1],vh/2)).join(',')})`;st.transform=`scale(${k})`;st.opacity=1}
-  else{st.clipPath='none';st.transform=mix?move(kind,e,leaving):'none';st.opacity=!mix?1:leaving?1-ss(.02,kind===9||kind===5?.55:.34,e):ss(kind===9||kind===5?.45:.60,.96,e)}}
+  else{st.clipPath='none';st.transform=mix?move(kind,e,leaving):'none';st.opacity=!mix?1:leaving?1-ss(.02,kind===5?.55:.34,e):ss(kind===5?.45:.60,.96,e)}}
  mark.parentNode.style.opacity=Q?1:0;if(Q)corners(Q);
  if(home){const end=B.id==='hello';sky.style.opacity=end?ss(SHUT+.7,END-.3,y):1-ss(.25,.7,y);show(lead,!end&&y<.7);show(hello,end)}else{show(lead,false);show(hello,false)}
  const lead2=mix&&e<.5?A:B,ink=LIGHT.has(lead2.id)||lead2.id==='mood'&&moodInk?'#0c0f24':'#fff';if(nav.ink!==ink)nav.style.color=nav.ink=ink}
 
-function measure(){vw=innerWidth;vh=sky.clientHeight;spots=null;rows.forEach(r=>r.w=undefined);$('track').style.height=(END+1)*100+'vh'}
+function measure(){vw=innerWidth;vh=sky.clientHeight;spots=null;$('track').style.height=(END+1)*100+'vh'}
 /* pace: fast screens (120, 144, 165 Hz) don't need every frame drawn, so aim for about 60 a second.
    sharpness is steered by the time the graphics chip really spends, page by page */
-const gaps=[];let tick=16.7,count=0,sum=0,seen=0,worst=0,busy=true,calm=0,wasOn='',onRest=true,settled=0,shown='';const spent={};
+const gaps=[];let tick=16.7,sum=0,seen=0,worst=0,busy=true,calm=0,wasOn='',onRest=true,settled=0,shown='';const spent={};
 const clock=ctx&&ctx.getExtension('EXT_disjoint_timer_query_webgl2'),asked=[];
 function timed(draw,key){if(!clock||asked.length>3||count%3){draw();return}const q=ctx.createQuery();ctx.beginQuery(clock.TIME_ELAPSED_EXT,q);draw();ctx.endQuery(clock.TIME_ELAPSED_EXT);asked.push([q,key])}
 function answers(){while(asked.length&&ctx.getQueryParameter(asked[0][0],ctx.QUERY_RESULT_AVAILABLE)){const[q,key]=asked.shift(),ms=ctx.getQueryParameter(q,ctx.QUERY_RESULT)/1e6;ctx.deleteQuery(q);if(!ctx.getParameter(clock.GPU_DISJOINT_EXT)&&ms>.02&&ms<400)spent[key]=spent[key]===undefined?ms:lerp(spent[key],ms,.2)}}
-const step=(o,id,by,least)=>{const v=Math.round(clamp((o[id]??1)+by,least,1)*20)/20;if(v===o[id])return;o[id]=v;for(const k in spent)if(k.startsWith(id))delete spent[k]};
-function steer(id,avg){const key=id+(onRest?' still':' moving'),ms=spent[key],late=avg>21.5;
- if(onRest&&id!=='sky'){if(avg>48&&(ms===undefined||ms>40))step(easy,id,-.1,.8);return}
- if(late&&(ms===undefined||ms>14)){step(soft,id,-.1,id==='sky'?.85:LEAST);calm=0}else if(ms!==undefined?ms<9:++calm>5){step(soft,id,.05,id==='sky'?.85:LEAST);calm=0}}
+const forget=t=>{for(const k in spent)if(k.endsWith(t))delete spent[k]};
+function steer(id,avg){const ms=spent[id+(onRest?' still':' moving')],late=avg>1.3*Math.max(16.7,tick);
+ if(onRest){if(id!=='sky'&&avg>50&&(ms===undefined||ms>40)&&(easy[id]??1)>.75){easy[id]=(easy[id]??1)-.1;forget(' still')}return}
+ if((late||ms>15)&&(ms===undefined||ms>9)){calm=0;if(motion>LEAST+.01){roof=motion-.05;motion=Math.max(LEAST,motion-.1);forget(' moving')}}
+ else if(!late&&(ms===undefined||ms<6)){if(++calm>5&&motion+.1<=roof+.001){motion=Math.min(1,motion+.1);calm=0;forget(' moving')}}else calm=0}
 function loop(now){requestAnimationFrame(loop);if(loop.t){gaps.push(now-loop.t);if(gaps.length>=90){tick=clamp([...gaps].sort((a,b)=>a-b)[12],4,17);gaps.length=0}}loop.t=now;
- const ms=now-last;if(ms<16.9-tick*.6)return;count++;last=now;const dt=Math.min(.05,(ms||16)/1000);DT=dt;SNAP=false;const goal=clamp(scrollY/innerHeight,0,END+.02),was=pos;pos=lerp(pos,goal,1-Math.exp(-dt*7.5));if(Math.abs(goal-pos)<.0004)pos=goal;
+ const ms=now-last,goal=clamp(scrollY/innerHeight,0,END+.02),wake=Math.abs(goal-pos)>.002;/* a heavy page that stands still is refreshed 30 times a second, so the chip has room when you scroll again */
+ if(ms<(rest&&!wake&&!shown.includes('+')&&(spent[shown+' still']??(low?20:5))>12?33.5:16.9)-tick*.6)return;count++;last=now;const dt=Math.min(.05,(ms||16)/1000);DT=dt;SNAP=false;const was=pos;pos=lerp(pos,goal,1-Math.exp(-dt*7.5));if(Math.abs(goal-pos)<.0004)pos=goal;
  vel=lerp(vel,(pos-was)/Math.max(dt,.004),.18);T+=dt*(1+Math.min(16,Math.abs(vel)*9));
- settled=Math.abs(goal-pos)<.004&&Math.abs(vel)<.03?settled+1:0;rest=settled>2;if(clock)answers();timed(render,shown+(rest?' still':' moving'));
+ settled=Math.abs(goal-pos)<.004&&Math.abs(vel)<.03?settled+ms:0;rest=settled>170;if(clock)answers();timed(render,shown+(rest?' still':' moving'));
  if(shown!==wasOn||rest!==onRest){wasOn=shown;onRest=rest;sum=seen=worst=0;return}
- if(ms<400){sum+=ms;seen++;worst=Math.max(worst,ms)}if(seen>=20){const avg=sum/seen;if(!busy&&!document.hidden&&!shown.includes('+'))steer(shown,avg);
+ if(ms<400){sum+=ms;seen++;worst=Math.max(worst,ms)}if(seen>=20){const avg=sum/seen;if(!busy&&!document.hidden)steer(shown,avg);
   if(meter)meter.textContent=`${shown}, ${rest?'standing still':'moving'}\n${Math.round(1000/avg)} fps (screen ${Math.round(1000/tick)} Hz), slowest frame ${Math.round(worst)} ms\ngraphics chip ${spent[shown+(rest?' still':' moving')]?.toFixed(1)??'?'} ms\nsharpness ${Math.round(quality(shown)*100)}% of ${canvas.width}x${canvas.height} (screen ${Math.round(vw*devicePixelRatio)}x${Math.round(vh*devicePixelRatio)})\n${chip.replace(/ANGLE \(|Direct3D.*/g,'').slice(0,60)}`;sum=seen=worst=0}}
 let meter=null;const speed=()=>{if(meter){meter.remove();meter=null;return}meter=document.createElement('div');meter.id='meter';document.body.append(meter)};if(location.hash==='#fps')speed();
 /* for people who asked their system for less motion, or whose browser has no 3D: the same pages, one under the other */
-async function frozen(){document.documentElement.classList.add('still');measure();rows.forEach(r=>{r.style.cssText='white-space:normal;width:auto;font-size:min(9vw,80px);padding:0 5vw'});asks.forEach(d=>d.style.display='none');const c=hello.cloneNode(true);c.querySelectorAll('button').forEach(b=>b.remove());c.querySelector('#mailto').removeAttribute('id');c.style.cssText='background:#4a0710;padding:60px 5vw;position:relative;visibility:visible';$('me').after(c);c.id='contact';show(lead,true);show(hello,false);document.body.classList.add('stills');
+async function frozen(){document.documentElement.classList.add('still');measure();asks.forEach(d=>d.style.display='none');const c=hello.cloneNode(true);c.querySelectorAll('button').forEach(b=>b.remove());c.querySelector('#mailto').removeAttribute('id');c.style.cssText='background:#4a0710;padding:60px 5vw;position:relative;visibility:visible';$('path').after(c);c.id='contact';show(lead,true);show(hello,false);document.body.classList.add('stills');
  if(!worlds||!Sky.ok)return;await worlds.loadAll();const keep=(el,o)=>{worlds.frame(o,how());const cv=document.createElement('canvas');cv.width=canvas.width;cv.height=canvas.height;cv.getContext('2d').drawImage(canvas,0,0);el.prepend(cv)};
- keep(sky,{A:{id:'sky',sky:skyAt('sky',0)}});for(const[id]of plan){if(id==='me')continue;const p=id==='veil'?.6:id==='axis'?.36:id==='land'?.61:id==='path'?.13:.8;keep($(id),{A:{id,p:id==='veil'?1.12:p}});play[id](p)}}
+ keep(sky,{A:{id:'sky',sky:skyAt('sky',0)}});for(const[id]of plan){const p=id==='veil'?.6:id==='axis'?.36:id==='land'?.61:id==='path'?.13:.8;keep($(id),{A:{id,p:id==='veil'?1.12:p}});play[id](p)}}
 const target=id=>{if(id==='sky')return 0;if(id==='hello')return END;const s=scenes.find(s=>s.id===id);return s.b+.12};
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{$('menu').open=false;e.preventDefault();const id=a.dataset.go;if(document.documentElement.classList.contains('still')){$(id==='hello'?'contact':id)?.scrollIntoView();return}pos=Math.max(0,target(id)-.6);scrollTo({top:target(id)*innerHeight,behavior:'instant'})}));
 addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').open=false});
@@ -458,9 +458,9 @@ $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await n
 let px=0,py=0;addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>90){px=e.clientX;py=e.clientY;Sky.drop(px,py,.5)}});addEventListener('pointerdown',e=>Sky.drop(e.clientX,e.clientY,1));
 addEventListener('resize',measure);document.fonts?.ready.then(measure);measure();
 window.__at=(id,p)=>{if(id==='sky')return p;if(id==='hello')return END;const s=scenes.find(s=>s.id===id);return p<0?s.a+.45:mid(s)+p*(s.b+s.hold+(id==='path'||id==='axis'?-.12:id==='seals'||id==='veil'?.35:.15)-mid(s))};
-window.__load=()=>worlds.loadAll();window.__look=()=>({shown,rest,quality:quality(shown),avg:sum/seen,soft,easy,spent,size:canvas.width+'x'+canvas.height});window.__mid=(id,e)=>{const s=list.find(s=>s.id===id);return s.a+e*(s.b-s.a)};
-window.__seek=(y,t)=>{SNAP=true;pos=y;T=t||9;vel=0;render()};
+window.__load=()=>worlds.loadAll();window.__look=()=>({shown,rest,quality:quality(shown),avg:sum/seen,motion,easy,spent,size:canvas.width+'x'+canvas.height});window.__mid=(id,e)=>{const s=list.find(s=>s.id===id);return s.a+e*(s.b-s.a)};
+window.__seek=(y,t,moving=false)=>{rest=!moving;SNAP=!moving;pos=y;T=t||9;vel=0;render()};
 (async()=>{if(!ctx)return frozen();try{await Sky.start(ctx)}catch(e){console.warn(e);return frozen()}if(still)return frozen();
- document.body.classList.add('gl');worlds.warm();render();if(location.hash==='#film')return;requestAnimationFrame(loop);const bar=$('load');setTimeout(()=>worlds.loadAll(k=>{bar.style.transform=`scaleX(${k})`;if(k===1){bar.style.opacity=0;busy=false}}),700)})();
+ document.body.classList.add('gl');worlds.warm();if(back)pos=clamp(scrollY/innerHeight,0,END);else scrollTo(0,0);render();if(location.hash==='#film')return;requestAnimationFrame(loop);const bar=$('load');setTimeout(()=>worlds.loadAll(k=>{bar.style.transform=`scaleX(${k})`;if(k===1){bar.style.opacity=0;busy=false}}),700)})();
 }
 </script></body></html>
