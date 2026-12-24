@@ -9,7 +9,7 @@ const R=new THREE.WebGLRenderer({canvas,context:gl,antialias:false,alpha:false})
 R.shadowMap.enabled=true;R.shadowMap.type=phone||low?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.toneMapping=THREE.NeutralToneMapping;R.setPixelRatio(1);R.autoClear=true;
 const lite=phone||low;let W=1,H=1,T=0,vw=1,vh=1,tall=false,dt=.016,snap=false,OUT=null,fr=0,practice=false;
 const shade=()=>{R.shadowMap.needsUpdate=true};
-const maxAniso=Math.min(lite?2:8,R.capabilities.getMaxAnisotropy());
+const maxAniso=Math.min(phone?2:8,R.capabilities.getMaxAnisotropy());
 /* wait for a quiet moment: used before every piece of heavy preparation, so none of it lands in the middle of a scroll */
 const quiet=async()=>{for(let i=0;i<90;i++){await new Promise(q=>requestAnimationFrame(q));if(i>1&&calm())return}};
 const tex=async(n,srgb=true,flip=true,max=0)=>{let t;try{const b=await(await fetch('a/'+n)).blob(),o={imageOrientation:flip?'flipY':'none',premultiplyAlpha:'none',colorSpaceConversion:'none'};if(max){o.resizeWidth=max;o.resizeQuality='high'}const m=await createImageBitmap(b,o);t=new THREE.Texture(m);t.flipY=false;t.onUpdate=()=>{t.onUpdate=null;m.close()}}catch(e){t=await new THREE.TextureLoader().loadAsync('a/'+n);t.flipY=flip}
@@ -25,7 +25,7 @@ const flat=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
 /* ============ people: Microsoft Rocketbox avatars (MIT), standing or walking ============ */
 const PEOPLE={Female_Adult_05:[2464,9447,1.46],Female_Adult_09:[2457,10296,1.46],Female_Adult_15:[2945,11208,1.46],Female_Adult_06:[1899,7968,1.46],Male_Adult_03:[1919,8205,1.21],Male_Adult_07:[2042,8649,1.21],Male_Adult_13:[1656,7647,1.21],Male_Adult_14:[1670,7794,1.21],Business_Female_04:[2338,9426,1.46],Business_Male_02:[2042,8490,1.21]},NAMES=Object.keys(PEOPLE);
 const F=19,folk={};
-const person=n=>folk[n]??=(async()=>{const[v,i,stride]=PEOPLE[n],[d,map]=await Promise.all([unpack({n,kind:'person',v,i}),tex(n+'.webp',true,false,lite?768:0)]);
+const person=n=>folk[n]??=(async()=>{const[v,i,stride]=PEOPLE[n],[d,map]=await Promise.all([unpack({n,kind:'person',v,i}),tex(n+'.webp',true,false,phone?768:0)]);
  const pose=new THREE.DataTexture(d.pose,v,F,THREE.RGBAFormat,THREE.FloatType);pose.needsUpdate=true;
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(d.pos,3));g.setAttribute('normal',new THREE.BufferAttribute(d.nor,3));g.setAttribute('uv',new THREE.BufferAttribute(d.uv,2,true));g.setIndex(new THREE.BufferAttribute(d.index,1));await quiet();R.initTexture(map);R.initTexture(pose);return{g,map,pose,stride}})();
 const POSE=`uniform highp sampler2D pose; attribute vec4 who; varying float vOwn;
@@ -33,7 +33,7 @@ vec3 unp(float w){ return vec3(floor(w/65536.),floor(mod(w,65536.)/256.),mod(w,2
 void body(out vec3 P,out vec3 N){ float f=who.y*18.; int a=int(mod(floor(f),18.))+1, b=int(mod(floor(f)+1.,18.))+1; float k=fract(f);
  vec4 s=texelFetch(pose,ivec2(gl_VertexID,0),0), A=texelFetch(pose,ivec2(gl_VertexID,a),0), B=texelFetch(pose,ivec2(gl_VertexID,b),0);
  P=mix(s.xyz,mix(A.xyz,B.xyz,k),who.x); N=normalize(mix(unp(s.w),mix(unp(A.w),unp(B.w),k),who.x)); }\n`;
-let simple=null;const farIndex=n=>(simple??=fetch('a/far.json').then(q=>q.json())).then(j=>{const t=atob(j[n]),u=new Uint8Array(t.length);for(let k=0;k<t.length;k++)u[k]=t.charCodeAt(k);return new THREE.BufferAttribute(new Uint16Array(u.buffer),1)});
+let simple=null;const farIndex=n=>(simple??=fetch('a/far.json?v=4').then(q=>q.json())).then(j=>{const t=atob(j[n]),u=new Uint8Array(t.length);for(let k=0;k<t.length;k++)u[k]=t.charCodeAt(k);return new THREE.BufferAttribute(new Uint16Array(u.buffer),1)});
 function crowdMesh(d,count,clay,shadows=true,index=null){const g=new THREE.BufferGeometry();for(const k in d.g.attributes)g.setAttribute(k,d.g.attributes[k]);g.setIndex(index||d.g.index);const who=new THREE.InstancedBufferAttribute(new Float32Array(count*4),4);who.setUsage(THREE.DynamicDrawUsage);g.setAttribute('who',who);
  const patch=s=>{s.uniforms.pose={value:d.pose};s.uniforms.clay={value:new THREE.Color(clay)};s.vertexShader=POSE+s.vertexShader.replace('#include <beginnormal_vertex>','vec3 bP,objectNormal; body(bP,objectNormal); vOwn=who.z;').replace('#include <begin_vertex>','vec3 transformed=bP;')};
  const m=new THREE.MeshLambertMaterial({map:d.map,alphaTest:.45,side:THREE.DoubleSide});
@@ -86,16 +86,16 @@ const churn={async load(){const d=await Promise.all(NAMES.map(person)),dist=awai
   const fl=this.fl=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshLambertMaterial({color:bg}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;this.scan={value:-99};fl.material.onBeforeCompile=q=>{q.uniforms.scan=this.scan;q.vertexShader='varying float wx;\n'+q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n wx=position.x;');q.fragmentShader='uniform float scan; varying float wx;\n'+q.fragmentShader.replace('#include <opaque_fragment>','#include <opaque_fragment>\n gl_FragColor.rgb+=vec3(1.,.95,.75)*exp(-abs(wx-scan)*9.)*.9+vec3(.5,.9,.7)*exp(-max(scan-wx,0.)*1.2)*step(wx,scan)*.12;')};s.add(fl);
   const spots=[],gx=phone?1.35:1.28,gz=1.5,X=phone?5:low?7:9,Z=phone?8:low?8:9;for(let j=0;j<Z;j++)for(let i=-X;i<=X;i++){if(rnd(i+40,j)<.10)continue;spots.push([i*gx+(j%2)*.6+(rnd(i,j)-.5)*.34,-j*gz+(rnd(j,i+3)-.5)*.34+2.2,rnd(i+7,j+13)])}
   spots.sort((a,b)=>a[2]-b[2]);const K=NAMES.length,G=[...NAMES,...NAMES].map(()=>[]);this.all=spots.map((q,i)=>{const back=q[1]<(lite?-.2:-3.4),n=i%K+(back?K:0),go=i%8===3&&q[1]<2.4,o={x:q[0],z:q[1],h:(rnd(i,4)-.5)*.9,n,go,d:0,v:0,ph:rnd(i),k:G[n].length,late:rnd(i,9),st:d[n%K].stride,size:.96+rnd(i,6)*.08};G[n].push(o);return o});
-  this.m=G.map((g,n)=>{const m=crowdMesh(d[n%K],Math.max(1,g.length),'#a9dcc4',true,n<K?null:dist[n-K]);m.count=g.length;s.add(m);return m});this.G=G},
+  fl.renderOrder=2;G.forEach(g=>{g.sort((a,b)=>b.z-a.z);g.forEach((o,k)=>o.k=k)});this.m=G.map((g,n)=>{const m=crowdMesh(d[n%K],Math.max(1,g.length),'#a9dcc4',true,n<K?null:dist[n-K]);m.count=g.length;m.renderOrder=n<K?0:1;s.add(m);return m});this.G=G},
  draw(p){const M=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=V(0,1,0),scan=lerp(-14,14,ss(.10,.46,p));this.scan.value=p>.09&&p<.47?scan:-99;
   let go=snap||!this.once;this.once=true;this.G.forEach((g,n)=>{const m=this.m[n];g.forEach(o=>{let x=o.x,z=o.z,h=o.h,w=0;if(o.go){const far=20,goal=ss(.50+o.late*.16,.98+o.late*.1,p)*far,step=snap?1e3:1.5*dt*(1+Math.abs(goal-o.d)*.35),was=o.d;o.d+=clamp(goal-o.d,-step,step);if(Math.abs(o.d-was)>1e-4)go=true;const mv=(o.d-was)/Math.max(dt,.001);o.v=snap?(o.d>.05&&o.d<far-.1?1:0):lerp(o.v,clamp(Math.abs(mv)/1.0),.12);w=o.v;
      const side=.72,a=Math.min(o.d,side)/side,b=Math.max(0,o.d-side);z+=a*.72;x+=b*.94;z+=b*.33;const th=o.d<=side?0:lerp(0,Math.PI/2-.34,ss(0,.5,b));h=lerp(o.h,o.d<.02?o.h:th+(mv<-.05?Math.PI:0),clamp(o.d*3));o.ph+=snap?0:Math.abs(mv)*dt/o.st}
-    const own=o.go?ss(0,1,(scan-o.x)/.9)*(p>.09?1:0):0;M.compose(V(x,0,z),q.setFromAxisAngle(Y,h),V(1,1,1).multiplyScalar(o.size));m.setMatrixAt(o.k,M);m.who.setXYZW(o.k,w,o.ph%1,own,0)});m.instanceMatrix.needsUpdate=true;m.who.needsUpdate=true});if(go&&(!lite||snap||fr%2===0))shade();
+    const own=o.go?ss(0,1,(scan-o.x)/.9)*(p>.09?1:0):0;M.compose(V(x,0,z),q.setFromAxisAngle(Y,h),V(1,1,1).multiplyScalar(o.size));m.setMatrixAt(o.k,M);m.who.setXYZW(o.k,w,o.ph%1,own,0)});m.instanceMatrix.needsUpdate=true;m.who.needsUpdate=true});if(go)this.due=true;if(this.due&&(!lite||snap||fr%2===0||!go)){this.due=false;shade()}this.idle=!go&&!this.due&&this.scan.value===-99;
   const r=ss(.02,.60,p),c=this.c;c.position.set(lerp(-1.2,1.6,r),lerp(1.75,tall?9.2:6.6,r),lerp(7.6,tall?12.5:10.4,r));c.lookAt(lerp(.2,.4,r),lerp(1.42,tall?1.2:.35,r),lerp(-2,-3.2,r));aim(c,tall?42:34);c.projectionMatrix.elements[9]=tall?.12:lerp(.12,.17,r);R.render(this.s,c)}};
 
 /* ============ satellite: Earth, then real pictures all the way down ============ */
 const MAPS=[['med',1133795,4423089,5120000],['eg650',3533837,3505092,650000],['eg130',3533837,3505092,130000],['new_before',3533837,3505092,26000],['new_after',3533837,3505092,26000],['tn1024',1133789,4423089,1024000],['tn205',1133789,4423089,204800],['tn41',1133789,4423089,40960],['fields',1118900,4430600,10000]];
-const land={async load(){const[e,cl,marks,ls,...m]=await Promise.all([tex('earth.webp',true,true,lite?2048:0),tex('clouds.webp',false,true,lite?1024:0),tex('marks.webp',false),unpack({n:'landsat',kind:'raw'}).then(o=>o.buf),...MAPS.map(a=>tex(a[0]+'.webp',false))]);for(const t of[e,cl,marks,...m]){await quiet();R.initTexture(t)}
+const land={async load(){const[e,cl,marks,ls,...m]=await Promise.all([tex('earth.webp',true,true,phone?2048:0),tex('clouds.webp',false,true,phone?1024:0),tex('marks.webp',false),unpack({n:'landsat',kind:'raw'}).then(o=>o.buf),...MAPS.map(a=>tex(a[0]+'.webp',false))]);for(const t of[e,cl,marks,...m]){await quiet();R.initTexture(t)}
   const s=this.s=new THREE.Scene();s.background=new THREE.Color('#02040a');this.c=cam(32,.01,60);const g=this.g=new THREE.Group();s.add(g);
   const sun=this.sun=new THREE.DirectionalLight('#fff6e8',3.4);sun.position.set(-3.5,2.4,5);s.add(sun);s.add(new THREE.AmbientLight('#6f8fd0',.18));
   const ball=new THREE.SphereGeometry(1,96,64);g.add(new THREE.Mesh(ball,new THREE.MeshStandardMaterial({map:e,roughness:.72,metalness:.02})));
@@ -129,7 +129,7 @@ const land={async load(){const[e,cl,marks,ls,...m]=await Promise.all([tex('earth
 
 /* ============ depth: a real photo and its measured depth (Middlebury 2014 motorcycle, CC0) ============ */
 const depth={async load(){const[a,b,d]=await Promise.all([tex('moto.webp',false),tex('motobg.webp',false),tex('motod.png',false)]);d.minFilter=d.magFilter=THREE.LinearFilter;d.generateMipmaps=false;d.needsUpdate=true;for(const t of[a,b,d]){await quiet();R.initTexture(t)}
-  const s=this.s=new THREE.Scene();s.background=new THREE.Color('#000');this.c=cam(30,.05,60);const gx=phone?300:low?400:560,gy=phone?202:low?270:378,g=new THREE.PlaneGeometry(1,1,gx,gy);this.u={img:{value:a},bg:{value:b},dep:{value:d},rise:{value:0},heat:{value:0},cool:{value:0}};
+  const s=this.s=new THREE.Scene();s.background=new THREE.Color('#000');this.c=cam(30,.05,60);const gx=phone?300:low?480:560,gy=phone?202:low?324:378,g=new THREE.PlaneGeometry(1,1,gx,gy);this.u={img:{value:a},bg:{value:b},dep:{value:d},rise:{value:0},heat:{value:0},cool:{value:0}};
   const mk=(back)=>{const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:this.u,toneMapped:false,side:THREE.DoubleSide,defines:back?{BACK:1}:{},vertexShader:`uniform sampler2D dep;uniform float rise;varying vec2 v;varying float z;
     void main(){v=uv;vec3 e=texture2D(dep,uv).rgb;
     #ifdef BACK
@@ -155,7 +155,7 @@ const depth={async load(){const[a,b,d]=await Promise.all([tex('moto.webp',false)
 /* ============ sentiment: three people, three reviews ============ */
 const HEADS=[['Female_Adult_05_h',15619,84807,'#3d5a80'],['Male_Adult_14_h',11448,65589,'#7a2e2a'],['Female_Adult_15_h',19939,108087,'#ffc31f']];
 const mood={async load(){const s=this.s=new THREE.Scene();this.c=cam(24,.05,30);this.bg=new THREE.Color();s.background=this.bg;s.add(this.h=new THREE.HemisphereLight('#ffffff','#8a6a5a',1.35));const k=new THREE.DirectionalLight('#fff1e0',2.9);k.position.set(-1.6,2.2,2.6);k.castShadow=false;s.add(k);s.add(k.target);this.k=k;const r=this.r=new THREE.DirectionalLight('#ffffff',2.4);r.position.set(2.4,1.6,-2.2);s.add(r);s.add(r.target);
-  this.m=await Promise.all(HEADS.map(async([n,v,i],q)=>{const[d,map]=await Promise.all([unpack({n,kind:'head',v,i}),tex(n+'.webp',true,false,lite?1024:0)]),g=new THREE.BufferGeometry(),A=x=>new THREE.BufferAttribute(x,3);await quiet();R.initTexture(map);g.setAttribute('position',A(d.pos));g.setAttribute('normal',A(d.nor));g.setAttribute('uv',new THREE.BufferAttribute(d.uv,2,true));g.setIndex(new THREE.BufferAttribute(d.index,1));g.morphTargetsRelative=true;g.morphAttributes.position=[A(d.p1),A(d.p2)];g.morphAttributes.normal=[A(d.n1),A(d.n2)];const p0=d.pos;
+  this.m=await Promise.all(HEADS.map(async([n,v,i],q)=>{const[d,map]=await Promise.all([unpack({n,kind:'head',v,i}),tex(n+'.webp',true,false,phone?1024:0)]),g=new THREE.BufferGeometry(),A=x=>new THREE.BufferAttribute(x,3);await quiet();R.initTexture(map);g.setAttribute('position',A(d.pos));g.setAttribute('normal',A(d.nor));g.setAttribute('uv',new THREE.BufferAttribute(d.uv,2,true));g.setIndex(new THREE.BufferAttribute(d.index,1));g.morphTargetsRelative=true;g.morphAttributes.position=[A(d.p1),A(d.p2)];g.morphAttributes.normal=[A(d.n1),A(d.n2)];const p0=d.pos;
    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map,roughness:.62,alphaTest:.4,alphaToCoverage:true,side:THREE.DoubleSide}));m.position.x=q*2;m.frustumCulled=false;let top=0;for(let j=1;j<v*3;j+=3)top=Math.max(top,p0[j]);m.position.y=-top+.12;s.add(m);return m}))},
  at(p){return p<.5?ss(.27,.40,p):1+ss(.58,.71,p)},
  draw(p){const a=this.at(p),i=Math.floor(a),f=a-i,C=HEADS.map(h=>new THREE.Color(h[3]));this.bg.copy(C[i]).lerp(C[Math.min(2,i+1)],f);const feel=[ss(.10,.24,p),ss(.42,.55,p),ss(.74,.90,p)];
@@ -186,7 +186,7 @@ const path={async load(){const d=await Promise.all(NAMES.map(person)),s=this.s=n
   const deck=std('#c9a27e',{roughness:.85}),leg=std('#7b5c4b'),iron=std('#23407c',{roughness:.5});for(let i=0;i<STOPS;i++){const g=new THREE.Group();g.position.set(i*GAP,0,3.9);s.add(g);const o=rr(new THREE.Shape(),-5.4,-1.5,10.8,3,.35);const q=add(g,new THREE.ExtrudeGeometry(o,{depth:.16,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3}),deck,0,.42,0);q.rotation.x=-Math.PI/2;for(const x of[-4.6,-1.6,1.6,4.6])for(const z of[-1.1,1.1])add(g,new THREE.CylinderGeometry(.09,.11,1.4,10),leg,x,-.2,z);
    const lx=4.2;add(g,new THREE.CylinderGeometry(.05,.075,3.5,12),iron,lx,2.3,-.7);const ar=add(g,new THREE.TorusGeometry(.42,.035,10,24,Math.PI),iron,lx-.42,4.03,-.7);add(g,new THREE.SphereGeometry(.17,20,14),new THREE.MeshBasicMaterial({color:new THREE.Color('#ffe7b0').multiplyScalar(1.35)}),lx-.84,3.9,-.7,false);
    add(g,new THREE.BoxGeometry(2.1,.09,.5),std('#a5563f'),1.2,1.05,-.6);add(g,new THREE.BoxGeometry(2.1,.42,.07),std('#a5563f'),1.2,1.45,-.86);for(const x of[.35,2.05])add(g,new THREE.BoxGeometry(.08,.5,.45),iron,x,.8,-.6)}
-  this.rt=new THREE.WebGLRenderTarget(4,4,{samples:lite?2:4,type:THREE.HalfFloatType});this.u={img:{value:this.rt.texture},wl:{value:.5},t:{value:0},R:{value:new THREE.Vector2()}};
+  this.two=[lite?2:4,phone?2:4].map(samples=>new THREE.WebGLRenderTarget(4,4,{samples,type:THREE.HalfFloatType}));this.rt=this.two[0];this.u={img:{value:this.rt.texture},wl:{value:.5},t:{value:0},R:{value:new THREE.Vector2()}};
   this.post=quadScene(new THREE.ShaderMaterial({transparent:true,depthTest:false,toneMapped:false,uniforms:this.u,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`precision highp float;varying vec2 q;uniform sampler2D img;uniform float wl,t;uniform vec2 R;
    vec3 enc(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));}
    float n(vec2 p){return sin(p.x*1.3+sin(p.y*1.7+t)*1.4)*.5+sin(p.x*2.9-p.y*2.1+t*1.3)*.3;}
@@ -198,7 +198,7 @@ const path={async load(){const d=await Promise.all(NAMES.map(person)),s=this.s=n
  draw(p){const x=this.x(p),c=this.c,z=tall?50:35,y=2.3,hor=1-2*(tall?.60:.62);aim(c,26);const f=1/Math.tan(13*Math.PI/180);c.position.set(x,y,z);c.rotation.set(0,0,0);c.projectionMatrix.elements[9]=-hor;c.projectionMatrixInverse.copy(c.projectionMatrix).invert();c.updateMatrixWorld();
   const tx=x+(tall?-1.5:-2.5)+Math.sin(T*.35)*.35;this.train.position.set(tx,Math.sin(T*7)*.008*this.go,.2);this.rail.position.x=Math.round(x/1.1)*1.1;this.l.position.set(x+12,9,17);this.l.target.position.set(x,1,0);this.l.target.updateMatrixWorld();
   const M=new THREE.Matrix4(),q=new THREE.Quaternion(),Y=V(0,1,0);this.per.forEach((g,n)=>{const m=this.pm[n];if(!m)return;g.forEach((o,k)=>m.setMatrixAt(k,M.compose(V(o.train?tx+o.x:o.x,o.y,o.z+(o.train?.2:0)),q.setFromAxisAngle(Y,o.h),V(1,1,1))));m.instanceMatrix.needsUpdate=true});
-  if(this.rt.width!==W||this.rt.height!==H)this.rt.setSize(W,H);if(this.lp===undefined||Math.abs(p-this.lp)>1e-5){this.lp=p;shade()}const back=practice?null:Sky.look();R.setRenderTarget(this.rt);R.setClearColor(0,0);R.clear();R.render(this.s,c);R.setRenderTarget(OUT);const w=V(x,0,.6).project(c);this.u.wl.value=w.y*.5+.5;this.u.t.value=T*1.4;this.u.R.value.set(W,H);copy(practice?plain.path:back);R.autoClear=false;R.render(this.post,flat);R.autoClear=true},
+  this.rt=this.two[REST?1:0];this.u.img.value=this.rt.texture;if(this.rt.width!==W||this.rt.height!==H)this.rt.setSize(W,H);if(this.lp===undefined||Math.abs(p-this.lp)>1e-5){this.lp=p;shade()}const back=practice?null:Sky.look();R.setRenderTarget(this.rt);R.setClearColor(0,0);R.clear();R.render(this.s,c);R.setRenderTarget(OUT);const w=V(x,0,.6).project(c);this.u.wl.value=w.y*.5+.5;this.u.t.value=T*1.4;this.u.R.value.set(W,H);copy(practice?plain.path:back);R.autoClear=false;R.render(this.post,flat);R.autoClear=true},
  go:1,where(i){const v=V(i*GAP,5.0,0).project(this.c);return[(v.x*.5+.5)*vw,(.5-v.y*.5)*vh]}};
 
 /* ============ the two worlds that are pure shader ============ */
@@ -208,21 +208,23 @@ const seals=shaderWorld('seals','orbfs'),veil=shaderWorld('veil','veilfs');
 /* ============ targets ============ */
 /* these hold finished pictures, in screen colours */
 const target=o=>{const t=new THREE.WebGLRenderTarget(4,4,{colorSpace:THREE.SRGBColorSpace,generateMipmaps:false,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,...o});t.isXRRenderTarget=true;t.texture.internalFormat='RGBA8';return t};
-const soft=[0,1].map(()=>target({samples:0,depthBuffer:true})),hard=[0,1].map(()=>target({samples:lite?2:4,depthBuffer:true})),tiny=target({samples:lite?2:4,depthBuffer:true});tiny.setSize(48,30);
-const SMOOTH=new Set(['axis','churn','land','mood']),SMALL={seals:lite?.72:.85};
+/* two sets: one for reading (always full size, best edges), one for while the page is moving */
+const set=()=>{const S=n=>[0,1].map(()=>target({samples:n,depthBuffer:true}));return S},pool=[{soft:set()(0),hard:set()(lite?2:4)},{soft:set()(0),hard:set()(phone?2:4)}],tiny=target({samples:lite?2:4,depthBuffer:true});tiny.setSize(48,30);
+const SMOOTH=new Set(['axis','churn','land','mood']);let CW=1,CH=1,REST=true,Q=()=>1;
+const held=[null,null];
 const flatCol={seals:'#120a35',veil:'#ffffff',axis:'#ff6a2b',churn:'#0b5a43',land:'#02040a',depth:'#000000',mood:'#3d5a80',path:'#8d86d8',me:'#f4412c'},plain={};
 for(const k in flatCol){const c=new THREE.Color(flatCol[k]).convertLinearToSRGB(),t=new THREE.DataTexture(new Uint8Array([c.r*255,c.g*255,c.b*255,255].map(Math.round)),1,1);t.needsUpdate=true;plain[k]=t}
 const skyTex=new THREE.Texture();{const q=R.properties.get(skyTex);q.__webglInit=true;q.__version=0}skyTex.version=0;
 const cp={img:{value:null}},cpS=quadScene(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:cp,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:'uniform sampler2D img;varying vec2 q;void main(){gl_FragColor=vec4(texture2D(img,q).rgb,1.);}'}));
 const copy=t=>{cp.img.value=t;R.render(cpS,flat)};
 /* the sky is his own WebGL code: it borrows the same graphics context, then hands it back clean */
-function skyPicture(s){gl.bindVertexArray(null);for(const k of[gl.DEPTH_TEST,gl.CULL_FACE,gl.BLEND,gl.SCISSOR_TEST,gl.STENCIL_TEST])gl.disable(k);gl.colorMask(true,true,true,true);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.BROWSER_DEFAULT_WEBGL);gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER,null);
- const t=Sky.draw(s.word,s.zoom,s.rise,s.dusk,W,H,vw);R.resetState();R.properties.get(skyTex).__webglTexture=t;return skyTex}
-Sky.look=()=>skyPicture({word:'',zoom:1,rise:0,dusk:1.8});
+function skyPicture(s,k=1){const w=Math.round(CW*k),h=Math.round(CH*k);gl.bindVertexArray(null);for(const k of[gl.DEPTH_TEST,gl.CULL_FACE,gl.BLEND,gl.SCISSOR_TEST,gl.STENCIL_TEST])gl.disable(k);gl.colorMask(true,true,true,true);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_ALIGNMENT,4);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.BROWSER_DEFAULT_WEBGL);gl.bindBuffer(gl.PIXEL_UNPACK_BUFFER,null);
+ const t=Sky.draw(s.word,s.zoom,s.rise,s.dusk,w,h,vw);R.resetState();R.properties.get(skyTex).__webglTexture=t;return skyTex}
+Sky.look=()=>skyPicture({word:'',zoom:1,rise:0,dusk:1.8},lite?.8:1);
 
 /* ============ from one page to the next ============ */
-const mixU={a:{value:null},b:{value:null},e:{value:0},t:{value:0},kind:{value:0},R:{value:new THREE.Vector2()},quad:{value:[0,1,2,3].map(()=>new THREE.Vector2())},k:{value:1}};
-const mixS=quadScene(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:mixU,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`precision highp float;varying vec2 q;uniform sampler2D a,b;uniform float e,t,k;uniform int kind;uniform vec2 R;uniform vec2 quad[4];
+const mixU={a:{value:null},b:{value:null},e:{value:0},t:{value:0},kind:{value:0},R:{value:new THREE.Vector2()},quad:{value:[0,1,2,3].map(()=>new THREE.Vector2())},k:{value:1},sharp:{value:0}};
+const mixS=quadScene(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:mixU,vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`precision highp float;varying vec2 q;uniform sampler2D a,b;uniform float e,t,k,sharp;uniform int kind;uniform vec2 R;uniform vec2 quad[4];
  float h(vec2 p){vec3 v=fract(vec3(p.xyx)*.1031);v+=dot(v,v.yzx+33.33);return fract((v.x+v.y)*v.z);}
  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
  float fb(vec2 p){return n(p)*.55+n(p*2.1+3.)*.28+n(p*4.3+7.)*.17;}
@@ -230,7 +232,7 @@ const mixS=quadScene(new THREE.ShaderMaterial({depthTest:false,depthWrite:false,
  vec3 A(vec2 u){return texture2D(a,M(u)).rgb;} vec3 B(vec2 u){return texture2D(b,M(u)).rgb;}
  float S(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
  void main(){vec2 as=vec2(R.x/R.y,1.);vec3 c;float s=S(e);
-  if(kind==0)c=texture2D(a,q).rgb;
+  if(kind==0){c=texture2D(a,q).rgb;if(sharp>0.){vec2 o=1./vec2(textureSize(a,0));vec3 n1=texture2D(a,q+vec2(o.x,0.)).rgb,n2=texture2D(a,q-vec2(o.x,0.)).rgb,n3=texture2D(a,q+vec2(0.,o.y)).rgb,n4=texture2D(a,q-vec2(0.,o.y)).rgb;c=clamp(c+(c*4.-n1-n2-n3-n4)*.16,min(c,min(min(n1,n2),min(n3,n4))),max(c,max(max(n1,n2),max(n3,n4))));}}
   else if(kind==1){vec2 p=vec2(q.x,1.-q.y)*R;float d=1e9,g=1.;for(int i=0;i<4;i++){vec2 u=quad[i],v=quad[i==3?0:i+1],w=v-u;d=min(d,(w.x*(p.y-u.y)-w.y*(p.x-u.x))/max(length(w),1e-3));}float m=smoothstep(-.7,.7,d);c=mix(texture2D(a,q).rgb,texture2D(b,(q-.5)/k+.5).rgb,m);}
   else if(kind==2){vec2 o=vec2(.5)+(R.x<R.y?vec2(0.,.05):vec2(.04,.04))*min(R.x,R.y)/R;vec2 v=(q-o)*as;float r=length(v),rad=s*(length(as)*.62+.35)-.05;float ed=rad+(fb(v*2.6+t*.15)-.5)*.16*sin(3.14*s);float ring=exp(-pow((r-ed)*7.,2.))*sin(3.14*clamp(e,0.,1.));
    c=mix(A(q-v/as*ring*.22),B(q),smoothstep(ed+.05,ed-.10,r));c+=vec3(.62,.42,1.)*ring*.75+vec3(1.)*exp(-pow((r-ed)*18.,2.))*sin(3.14*e)*.6;}
@@ -250,10 +252,14 @@ const all={seals,veil,axis,churn,land,depth,mood,path},state={};
 const load=id=>state[id]??=(async()=>{const w=all[id];await w.load();await quiet();R.setRenderTarget(tiny);if(w.s&&w.c&&R.compileAsync)await R.compileAsync(w.s,w.c).catch(()=>{});await quiet();
   /* one practice drawing at stamp size, so the first real one is instant */
   const o=[W,H,snap,OUT];W=48;H=30;snap=true;practice=true;OUT=tiny;shade();R.setRenderTarget(tiny);w.draw(id==='land'?.1:.3);await 0;if(id==='land'){R.setRenderTarget(tiny);w.draw(.5)}practice=false;[W,H,snap,OUT]=o;R.setRenderTarget(null);if(w===churn)w.G.forEach(g=>g.forEach(q=>{q.d=0;q.v=0}));w.lp=undefined;w.once=false;w.ready=true})().catch(e=>{console.warn(id,e)});
-function picture(i,{id,p,sky}){if(sky)return Sky.ok?skyPicture(sky):plain.veil;const w=all[id];if(!w)return plain[id];if(!w.ready){load(id);return plain[id]}
- const rt=(SMOOTH.has(id)?hard:soft)[i],k=SMALL[id]||1,w0=W,h0=H;W=Math.round(W*k);H=Math.round(H*k);if(rt.width!==W||rt.height!==H)rt.setSize(W,H);OUT=rt;R.setRenderTarget(rt);w.draw(p);W=w0;H=h0;return rt.texture}
+function picture(i,{id,p,sky}){if(sky)return Sky.ok?skyPicture(sky,Q('sky')):plain.veil;const w=all[id];if(!w)return plain[id];if(!w.ready){load(id);return plain[id]}
+ const rt=pool[REST?1:0][SMOOTH.has(id)?'hard':'soft'][i],k=Q(id),w0=W,h0=H;W=Math.round(W*k);H=Math.round(H*k);if(rt.width!==W||rt.height!==H)rt.setSize(W,H);OUT=rt;R.setRenderTarget(rt);w.draw(p);W=w0;H=h0;return rt.texture}
 return{R,all,load,maxed:lite,async loadAll(done){let n=0;for(const id of['seals','veil','axis','churn','land','depth','mood','path']){await load(id);done?.(++n/8)}},
  warm(){R.setRenderTarget(null);mixU.a.value=mixU.b.value=plain.me;R.compile(mixS,flat)},
  /* A is the page being left, B the one arriving, e how far along (0 to 1) */
- frame({A,B,e=0,kind=0,quad,k=1},o){fr++;T=o.T;dt=o.dt;snap=!!o.snap;vw=o.vw;vh=o.vh;tall=vh>vw;const z=Math.min(o.dpr,Math.sqrt(o.budget/(vw*vh)))*o.scale;W=Math.max(2,Math.round(vw*z));H=Math.max(2,Math.round(vh*z));if(canvas.width!==W||canvas.height!==H)R.setSize(W,H,false);
-  const a=picture(0,A),b=B?picture(1,B):null;const u=mixU;u.a.value=a;u.b.value=b||a;u.e.value=e;u.t.value=T;u.kind.value=B?kind:0;u.R.value.set(W,H);if(quad){quad.forEach((q,i)=>u.quad.value[i].set(q[0]/vw*W,q[1]/vh*H));u.k.value=k}OUT=null;R.setRenderTarget(null);R.render(mixS,flat)}}}
+ frame({A,B,e=0,kind=0,quad,k=1},o){fr++;T=o.T;dt=o.dt;snap=!!o.snap;vw=o.vw;vh=o.vh;tall=vh>vw;REST=!!o.rest;Q=o.quality;const z=Math.min(o.dpr,2,Math.sqrt(o.budget/(vw*vh)));W=CW=Math.max(2,Math.round(vw*z));H=CH=Math.max(2,Math.round(vh*z));if(canvas.width!==W||canvas.height!==H)R.setSize(W,H,false);
+  /* while two pages share the screen, refresh them in turns: the picture still moves every frame, at half the work.
+     and a scene where nothing moves is drawn once and kept */
+  const draw=(i,x)=>{const t=picture(i,x),w=all[x.id];held[i]={id:x.id,t,W,H,p:x.p,rest:REST,q:Q(x.sky?'sky':x.id),ready:!!x.sky||x.id==='me'||w.ready};return t},keep=(i,x)=>{const h=held[i];return h&&h.id===x.id&&h.W===W&&h.H===H&&h.rest===REST&&h.q===Q(x.sky?'sky':x.id)&&h.ready};
+  let a,b=null;if(!B)a=!snap&&keep(0,A)&&held[0].p===A.p&&all[A.id]?.idle?held[0].t:draw(0,A);else{const turn=fr&1;a=!snap&&turn&&keep(0,A)?held[0].t:draw(0,A);b=!snap&&!turn&&keep(1,B)?held[1].t:draw(1,B)}
+  const u=mixU;u.a.value=a;u.b.value=b||a;u.e.value=e;u.t.value=T;u.kind.value=B?kind:0;u.R.value.set(W,H);u.sharp.value=!B&&!A.sky&&!REST&&Q(A.id)<.97?1:0;if(quad){quad.forEach((q,i)=>u.quad.value[i].set(q[0]/vw*W,q[1]/vh*H));u.k.value=k}OUT=null;R.setRenderTarget(null);R.render(mixS,flat)}}}
