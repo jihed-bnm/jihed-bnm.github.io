@@ -54,6 +54,7 @@ nav ul{position:absolute;right:0;top:48px;margin:0;padding:10px;list-style:none;
 #cue{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:17px}#cue::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);animation:nod 1.6s ease-in-out infinite}@keyframes nod{50%{transform:translateY(6px) rotate(45deg)}}.still #cue{display:none}
 #hello #off{font-size:17px;line-height:1.45;font-weight:500;max-width:34ch}
 #hello p{font-size:clamp(20px,2.3vw,30px);line-height:1.25;font-weight:600;max-width:30ch;text-shadow:0 1px 18px #3a2a6c}
+@media(max-width:600px){#hello{gap:12px 24px}#hello p:first-child{font-size:18px}#hello #off{font-size:15px;line-height:1.4;max-width:none}#hello .link{min-height:44px;font-size:16px}}@media(max-width:600px) and (max-height:690px){#hello #off{display:none}}
 </style>
 <section class="scene" id="sky"><h1>Jihed</h1>
 <p id="lead">Engineering student in Tunisia. I build tools for language models, and worlds you open with your hands.<span id="cue">Scroll to look around</span></p>
@@ -330,7 +331,7 @@ const $=i=>document.getElementById(i),clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x
 const phone=matchMedia('(pointer:coarse)').matches,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const sky=$('sky'),LIGHT=new Set(['veil','axis']);
 /* how many screens of scrolling each world stays open for: change the numbers to make one longer or shorter */
-const plan=[['seals',1.9],['veil',2.2],['axis',2.3],['churn',2.2],['land',4.2],['depth',2.3],['mood',2.4],['path',4.6]];
+const plan=[['seals',1.9],['veil',2.2],['axis',2.3],['churn',2.2],['land',4.2],['depth',2.3],['mood',2.4],['path',phone?6.8:4.6]];
 let at=.55;const scenes=plan.map(([id,hold])=>{const a=at,b=a+1;at=b+hold;return{el:$(id),id,a,b,hold}}),SHUT=at,END=at+1.7;
 document.documentElement.classList.toggle('still',still);
 /* a reload starts at the beginning; coming back from a link returns to where you were */
@@ -360,7 +361,7 @@ const Sky=(()=>{let gl,me,A,B,N,F={},X={},W,H,hz,turn=0,word='';const sets=new M
  const room=()=>{const C=gl.CLAMP_TO_EDGE,L=gl.LINEAR,o={x:{},f:{},tick:0,seen:-99};for(const k of['raw','sky','mir','out']){o.x[k]=tex(5,C,C,L);o.f[k]=gl.createFramebuffer()}return o};
  function write(s){word=s;if(!s)return;const c=document.createElement('canvas'),x=c.getContext('2d'),f='850 400px Anybody, Impact, sans-serif';c.width=2048;c.height=420;x.font=f;x.fontStretch='expanded';const m=x.measureText(s),w=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,h=m.actualBoundingBoxAscent;c.width=Math.ceil(w);c.height=Math.ceil(h);x.font=f;x.fontStretch='expanded';x.fillStyle='#fff';x.fillText(s,m.actualBoundingBoxLeft,h);asp=w/h;
   bind(7,X.word);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D)}
- function draw(s,zoom,rise,dusk,w,h,css,slot=''){const key=slot+(rest?1:0);let S=sets.get(key);if(!S)sets.set(key,S=room());Object.assign(X,S.x);Object.assign(F,S.f);W=S.w;H=S.h;hz=S.hz;turn++;const old=turn-S.seen>8;S.seen=turn;X.fix.forEach((x,i)=>bind(i,x));const size=w!==W||h!==H,re=size||old;if(size){S.w=W=w;S.h=H=h;S.hz=hz=H-2*Math.round(H*(H>W?.40:.38)/2);
+ function draw(s,zoom,rise,dusk,w,h,css,slot=''){const key=slot+(rest?1:0);let S=sets.get(key);if(!S)sets.set(key,S=room());Object.assign(X,S.x);Object.assign(F,S.f);W=S.w;H=S.h;hz=S.hz;turn++;const old=turn-S.seen>8||Math.abs(T-S.t)>.5;S.seen=turn;S.t=T;X.fix.forEach((x,i)=>bind(i,x));const size=w!==W||h!==H,re=size||old;if(size){S.w=W=w;S.h=H=h;S.hz=hz=H-2*Math.round(H*(H>W?.40:.38)/2);
    bind(5,X.out);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,W,H,0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F.out);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X.out,0);
    for(const[k,f]of[['raw',1],['sky',1],['mir',2]]){bind(5,X[k]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,Math.ceil(W/f),Math.ceil(hz/f),0,gl.RGBA,gl.UNSIGNED_BYTE,null);gl.bindFramebuffer(gl.FRAMEBUFFER,F[k]);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,X[k],0)}}
   if(s&&s!==word)write(s);
@@ -370,7 +371,7 @@ const Sky=(()=>{let gl,me,A,B,N,F={},X={},W,H,hz,turn=0,word='';const sets=new M
   copy('raw','sky',1);let bw=Math.min(W*.90,hz*.66*asp)*zoom,bh=bw/asp;
   gl.bindFramebuffer(gl.FRAMEBUFFER,F.sky);gl.useProgram(N.p);bind(7,X.word);gl.uniform4f(N.box,(W-bw)/2,-rise*bh+hz*.006,bw,bh);gl.uniform3f(N.ink,...(dusk>.5?[.24,.08,.32]:ink));gl.uniform1f(N.op,s?.97:0);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);tri();gl.disable(gl.BLEND);copy('sky','mir',2);
   bind(5,X.sky);bind(6,X.mir);gl.bindFramebuffer(gl.FRAMEBUFFER,F.out);gl.viewport(0,0,W,H);use(B);gl.uniform1f(B.dpr,W/css);gl.uniform1f(B.dusk,dusk);drops=drops.filter(d=>T-d[2]<6);gl.uniform1i(B.nr,drops.length);if(drops.length)gl.uniform4fv(B.rip,drops.flat());tri();return X.out}
- function drop(x,y,s){const w=innerWidth,h=innerHeight,tall=h>w,dy=y-h*(tall?.6:.62);if(dy<h*.012)return;drops.push([(x-w*(tall?.54:.6))/dy,h*.9/dy,T,s]);if(drops.length>8)drops.shift()}
+ function drop(x,y,s){const w=vw,h=vh,tall=h>w,dy=y-h*(tall?.6:.62);if(dy<h*.012)return;drops.push([(x-w*(tall?.54:.6))/dy,h*.9/dy,T,s]);if(drops.length>8)drops.shift()}
  return me={start,draw,drop,ok:false}})();
 
 /* ---- one graphics engine for the whole page ---- */
@@ -397,7 +398,7 @@ const play={
  land(p){stretch('land',130,90,ss(0,.3,p));h2('land').style.transform=`scale(${lerp(1,.46,ss(.12,.27,p))})`;const k=p>.69,w=worlds.all.land.wx??-1;$('land1').style.opacity=k?0:1;$('land2').style.opacity=k?1:0;for(const[e,s]of[['y0',1],['y1',-1]]){$(e).style.opacity=w>0?1:0;$(e).style.transform=`translate(${w*vw+(s>0?18:-18)}px,0) translateX(${s>0?0:-100}%)`}},
  depth(p){stretch('depth',55,145,ss(.2,.6,p))},
  mood(p){stretch('mood',70,130,ss(.1,.9,p));const dark=p>.645;moodInk=dark;$('mood').style.color=dark?'#1d1503':'#fff';lines.forEach((l,i)=>{const a=[.05,.36,.67][i],k=ss(a,a+.05,p)*(i===2?1:1-ss(a+.22,a+.27,p));l.style.opacity=k;l.style.transform=`translateY(${(1-ss(a,a+.07,p))*30}px)`;const v=ss(a+.10,a+.14,p),b=l.lastElementChild;b.style.opacity=v;b.style.transform=`translateY(${(1-v)*12}px)`})},
- path(p){worlds.all.path.go=clamp(Math.abs(vel)*3);if(worlds.all.path.ready&&!still)stops.forEach((l,i)=>{const[x,y]=worlds.all.path.where(i),d=Math.abs(x-vw/2)/vw;l.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;l.style.opacity=vw<700?1-ss(.30,.62,d):1-ss(.42,.75,d)})}};
+ path(p){worlds.all.path.go=phone?clamp(Math.abs(train.v)*8):clamp(Math.abs(vel)*3);if(worlds.all.path.ready&&!still)stops.forEach((l,i)=>{const[x,y]=worlds.all.path.where(i),d=Math.abs(x-vw/2)/vw;l.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;l.style.opacity=vw<700?1-ss(.30,.62,d):1-ss(.42,.75,d)})}};
 
 /* ---- the finger frame: small and crooked, then as big as the screen ---- */
 function quad(e,i=0){const g=ss(0,.30,e),k=e<.3?0:((x)=>x*x*(3-2*x))((e-.3)/.7),s=Math.min(vw,vh),cx=vw/2,cy=vh*lerp(.56,.5,k),a=Math.min(vw*.34,s*.40)*g,b=s*.20*g,tilt=lerp(i%2?.09:-.10,0,k);
@@ -410,8 +411,8 @@ const mid=s=>s.a+.62,prog=(s,y)=>clamp((y-mid(s))/(s.b+s.hold+(s.id==='path'||s.
 /* how each page arrives. 1 finger frame, 2 burst of light, 3 lifted silk, 4 push through, 5 rise into space, 6 bright parts first, 7 liquid, 8 rising water, 10 clouds part */
 const FX={seals:1,veil:2,axis:3,churn:4,land:5,depth:6,mood:7,path:8,hello:10};
 const lookOf=(id,y)=>id==='veil'?(p=>ss(.18,.52,p)*1.12*(1-ss(.68,.95,p)))(prog(scenes[1],y)):prog(scenes.find(s=>s.id===id),y);
-const skyAt=(id,y)=>id==='hello'?{word:'Hello',zoom:lerp(.7,1,ss(SHUT+.2,END-.2,y)),rise:lerp(1.08,0,ss(SHUT+.72,END-.05,y)),dusk:1}:{word:'Jihed',zoom:1+y*y*.35,rise:0,dusk:0};
-const pic=(id,y)=>id==='sky'||id==='hello'?{id,sky:skyAt(id,y)}:{id,p:lookOf(id,y)};
+const skyAt=(id,y)=>id==='hello'?{word:'Ciao',zoom:lerp(.7,1,ss(SHUT+.2,END-.2,y)),rise:lerp(1.08,0,ss(SHUT+.72,END-.05,y)),dusk:1}:{word:'Jihed',zoom:1+y*y*.35,rise:0,dusk:0};
+const pic=(id,y)=>id==='sky'||id==='hello'?{id,sky:skyAt(id,y)}:{id,p:id==='path'&&phone&&train.on?train.p:lookOf(id,y)};
 const list=[{id:'sky',el:sky,a:-9,b:-8},...scenes,{id:'hello',el:sky,a:SHUT,b:SHUT+1.1}];
 const move=(kind,e,leaving)=>{const s=e*e*e*(e*(e*6-15)+10);return kind===4?`scale(${leaving?1+s*1.1:.7+.3*s})`:kind===5?`translateY(${leaving?s*70:(s-1)*45}vh)`:'none'};
 function render(){const y=pos;let j=list.length-1;while(j>0&&y<=list[j].a)j--;const B=list[j],A=list[j-1],e=j?clamp((y-B.a)/(B.b-B.a)):1,kind=FX[B.id]||0,mix=e<1;let Q=null,k=1;
@@ -426,7 +427,28 @@ function render(){const y=pos;let j=list.length-1;while(j>0&&y<=list[j].a)j--;co
  if(home){const end=B.id==='hello';sky.style.opacity=end?ss(SHUT+.7,END-.3,y):1-ss(.25,.7,y);show(lead,!end&&y<.7);show(hello,end)}else{show(lead,false);show(hello,false)}
  const lead2=mix&&e<.5?A:B,ink=LIGHT.has(lead2.id)||lead2.id==='mood'&&moodInk?'#0c0f24':'#fff';if(nav.ink!==ink)nav.style.color=nav.ink=ink}
 
-function measure(){vw=innerWidth;vh=sky.clientHeight;spots=null;$('track').style.height=(END+1)*100+'vh'}
+/* touch: each stop has its own screen of scrolling and its own place to rest. a swipe up or sideways moves one stop */
+const way=scenes.find(s=>s.id==='path'),LAST=stops.length-1,STEP=(way.hold-.37)/LAST,stopAt=i=>way.b+.12+i*STEP,parked=i=>(i*34+24)/(LAST*34+27);
+const train={i:0,p:0,v:0,on:false,free:false,finger:false,at:0,since:0};
+function drive(y,dt,jump){if(y<way.a-.05||y>way.b+way.hold+1.2){train.on=false;return}
+ const at=jump?y:scrollY/vh,q=(at-stopAt(0))/STEP,go=q-train.i;
+ if(jump)train.i=clamp(Math.round(q),0,LAST);else if(!train.on)train.i=y<way.b+way.hold/2?0:LAST;
+ else if(train.free&&Math.abs(go)>.16)train.i=clamp(Math.round(q+Math.sign(go)*.34),0,LAST);
+ /* once the finger is up and the page is quiet, line the scroll up with the stop. nothing on screen moves, the next swipe just starts from here */
+ if(!jump){if(at!==train.at){train.at=at;train.since=0}else train.since+=dt;if(!train.finger&&train.since>.14&&q>-.12&&q<LAST+.2&&Math.abs(q-train.i)>.01){scrollTo({top:Math.round(stopAt(train.i)*vh),behavior:'instant'});train.at=scrollY/vh;pos=train.at;vel=0}}
+ const to=q<-.12?clamp(prog(way,y),0,parked(0)):parked(train.i);if(jump||!train.on){train.p=to;train.v=0;train.on=true;return}
+ /* a soft spring: pulls away, slows down, stops dead on the platform */
+ const w=5.2;for(let k=0;k<2;k++){train.v+=((to-train.p)*w*w-2*w*train.v)*dt/2;train.p+=train.v*dt/2}if(Math.abs(to-train.p)<4e-5&&Math.abs(train.v)<4e-4){train.p=to;train.v=0}}
+if(phone&&!still){const el=way.el;let from=null,mine=false,done=false;
+ addEventListener('touchstart',()=>{train.finger=true;train.free=false},{passive:true});
+ const up=e=>{train.finger=e.touches.length>0;train.since=0;from=null};addEventListener('touchend',up,{passive:true});addEventListener('touchcancel',up,{passive:true});
+ for(const n of['wheel','keydown'])addEventListener(n,()=>train.free=true,{passive:true});
+ el.addEventListener('touchstart',e=>{const t=e.touches[0];from=e.touches.length===1&&shown==='path'?[t.clientX,t.clientY]:null;mine=done=false},{passive:true});
+ /* between the first and the last stop the swipe belongs to the train. off either end, the page scrolls on as usual */
+ el.addEventListener('touchmove',e=>{if(!from)return;const t=e.touches[0],x=t.clientX-from[0],y=t.clientY-from[1],side=Math.abs(x)>Math.abs(y),d=side?x:y,to=train.i-Math.sign(d);
+  if(!mine){if(Math.hypot(x,y)<3)return;if(!e.cancelable||!side&&(to<0||to>LAST)){from=null;return}mine=true}
+  if(e.cancelable)e.preventDefault();if(!done&&Math.abs(d)>32){done=true;train.i=clamp(to,0,LAST);scrollTo({top:Math.round(stopAt(train.i)*vh),behavior:'instant'});pos=train.at=scrollY/vh;vel=0}},{passive:false})}
+function measure(){vw=innerWidth;vh=sky.clientHeight;spots=null;$('track').style.height=(END+1)*vh+'px'}
 /* pace: fast screens (120, 144, 165 Hz) don't need every frame drawn, so aim for about 60 a second.
    sharpness is steered by the time the graphics chip really spends, page by page */
 const gaps=[];let tick=16.7,sum=0,seen=0,worst=0,busy=true,calm=0,wasOn='',onRest=true,settled=0,shown='';const spent={};
@@ -439,10 +461,10 @@ function steer(id,avg){const ms=spent[id+(onRest?' still':' moving')],late=avg>1
  if((late||ms>15)&&(ms===undefined||ms>9)){calm=0;if(motion>LEAST+.01){roof=motion-.05;motion=Math.max(LEAST,motion-.1);forget(' moving')}}
  else if(!late&&(ms===undefined||ms<6)){if(++calm>5&&motion+.1<=roof+.001){motion=Math.min(1,motion+.1);calm=0;forget(' moving')}}else calm=0}
 function loop(now){requestAnimationFrame(loop);if(loop.t){gaps.push(now-loop.t);if(gaps.length>=90){tick=clamp([...gaps].sort((a,b)=>a-b)[12],4,17);gaps.length=0}}loop.t=now;
- const ms=now-last,goal=clamp(scrollY/innerHeight,0,END+.02),wake=Math.abs(goal-pos)>.002;/* a heavy page that stands still is refreshed 30 times a second, so the chip has room when you scroll again */
+ const ms=now-last,goal=clamp(scrollY/vh,0,END+.02),wake=Math.abs(goal-pos)>.002||train.on&&train.v!==0;/* a heavy page that stands still is refreshed 30 times a second, so the chip has room when you scroll again */
  if(ms<(rest&&!wake&&!shown.includes('+')&&(spent[shown+' still']??(low?20:5))>12?33.5:16.9)-tick*.6)return;count++;last=now;const dt=Math.min(.05,(ms||16)/1000);DT=dt;SNAP=false;const was=pos;pos=lerp(pos,goal,1-Math.exp(-dt*7.5));if(Math.abs(goal-pos)<.0004)pos=goal;
  vel=lerp(vel,(pos-was)/Math.max(dt,.004),.18);T+=dt*(1+Math.min(16,Math.abs(vel)*9));
- settled=Math.abs(goal-pos)<.004&&Math.abs(vel)<.03?settled+ms:0;rest=settled>170;if(clock)answers();timed(render,shown+(rest?' still':' moving'));
+ if(phone)drive(pos,dt,false);settled=Math.abs(goal-pos)<.004&&Math.abs(vel)<.03&&!(train.on&&train.v)?settled+ms:0;rest=settled>170;if(clock)answers();timed(render,shown+(rest?' still':' moving'));
  if(shown!==wasOn||rest!==onRest){wasOn=shown;onRest=rest;sum=seen=worst=0;return}
  if(ms<400){sum+=ms;seen++;worst=Math.max(worst,ms)}if(seen>=20){const avg=sum/seen;if(!busy&&!document.hidden)steer(shown,avg);
   if(meter)meter.textContent=`${shown}, ${rest?'standing still':'moving'}\n${Math.round(1000/avg)} fps (screen ${Math.round(1000/tick)} Hz), slowest frame ${Math.round(worst)} ms\ngraphics chip ${spent[shown+(rest?' still':' moving')]?.toFixed(1)??'?'} ms\nsharpness ${Math.round(quality(shown)*100)}% of ${canvas.width}x${canvas.height} (screen ${Math.round(vw*devicePixelRatio)}x${Math.round(vh*devicePixelRatio)})\n${chip.replace(/ANGLE \(|Direct3D.*/g,'').slice(0,60)}`;sum=seen=worst=0}}
@@ -452,15 +474,15 @@ async function frozen(){document.documentElement.classList.add('still');measure(
  if(!worlds||!Sky.ok)return;await worlds.loadAll();const keep=(el,o)=>{worlds.frame(o,how());const cv=document.createElement('canvas');cv.width=canvas.width;cv.height=canvas.height;cv.getContext('2d').drawImage(canvas,0,0);el.prepend(cv)};
  keep(sky,{A:{id:'sky',sky:skyAt('sky',0)}});for(const[id]of plan){const p=id==='veil'?.6:id==='axis'?.36:id==='land'?.61:id==='path'?.13:.8;keep($(id),{A:{id,p:id==='veil'?1.12:p}});play[id](p)}}
 const target=id=>{if(id==='sky')return 0;if(id==='hello')return END;const s=scenes.find(s=>s.id===id);return s.b+.12};
-document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{$('menu').open=false;e.preventDefault();const id=a.dataset.go;if(document.documentElement.classList.contains('still')){$(id==='hello'?'contact':id)?.scrollIntoView();return}pos=Math.max(0,target(id)-.6);scrollTo({top:target(id)*innerHeight,behavior:'instant'})}));
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{$('menu').open=false;e.preventDefault();const id=a.dataset.go;if(document.documentElement.classList.contains('still')){$(id==='hello'?'contact':id)?.scrollIntoView();return}pos=Math.max(0,target(id)-.6);scrollTo({top:target(id)*vh,behavior:'instant'})}));
 addEventListener('click',e=>{if(!$('menu').contains(e.target))$('menu').open=false});addEventListener('keydown',e=>{if(e.key==='Escape')$('menu').open=false});
 $('copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('jihedbenmessaoud@gmail.com');b.textContent='Copied'}catch{getSelection().selectAllChildren($('mailto'));b.textContent='Selected, now copy it'}setTimeout(()=>b.textContent='Copy email',2500)});
 let px=0,py=0;addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-px,e.clientY-py)>90){px=e.clientX;py=e.clientY;Sky.drop(px,py,.5)}});addEventListener('pointerdown',e=>Sky.drop(e.clientX,e.clientY,1));
 addEventListener('resize',measure);document.fonts?.ready.then(measure);measure();
 window.__at=(id,p)=>{if(id==='sky')return p;if(id==='hello')return END;const s=scenes.find(s=>s.id===id);return p<0?s.a+.45:mid(s)+p*(s.b+s.hold+(id==='path'||id==='axis'?-.12:id==='seals'||id==='veil'?.35:.15)-mid(s))};
 window.__load=()=>worlds.loadAll();window.__look=()=>({shown,rest,quality:quality(shown),avg:sum/seen,motion,easy,spent,size:canvas.width+'x'+canvas.height});window.__mid=(id,e)=>{const s=list.find(s=>s.id===id);return s.a+e*(s.b-s.a)};
-window.__seek=(y,t,moving=false)=>{rest=!moving;SNAP=!moving;pos=y;T=t||9;vel=0;render()};
+window.__seek=(y,t,moving=false)=>{if(phone)drive(y,0,true);rest=!moving;SNAP=!moving;pos=y;T=t||9;vel=0;render()};
 (async()=>{if(!ctx)return frozen();try{await Sky.start(ctx)}catch(e){console.warn(e);return frozen()}if(still)return frozen();
- document.body.classList.add('gl');worlds.warm();if(back)pos=clamp(scrollY/innerHeight,0,END);else scrollTo(0,0);render();if(location.hash==='#film')return;requestAnimationFrame(loop);const bar=$('load');setTimeout(()=>worlds.loadAll(k=>{bar.style.transform=`scaleX(${k})`;if(k===1){bar.style.opacity=0;busy=false}}),700)})();
+ document.body.classList.add('gl');worlds.warm();if(back)pos=clamp(scrollY/vh,0,END);else scrollTo(0,0);render();if(location.hash==='#film')return;requestAnimationFrame(loop);const bar=$('load');setTimeout(()=>worlds.loadAll(k=>{bar.style.transform=`scaleX(${k})`;if(k===1){bar.style.opacity=0;busy=false}}),700)})();
 }
 </script></body></html>
